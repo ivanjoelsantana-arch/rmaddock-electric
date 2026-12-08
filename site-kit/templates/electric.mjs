@@ -34,7 +34,7 @@ export const page = (c) => {
   const callBtn = (cls = '', label = `Call ${B.owner.split(' ')[0]} · ${B.phone}`) => `<a class="btn btn-call ${cls}" href="tel:${B.tel}" data-magnetic>${I.phone}<span>${label}</span></a>`;
   const reviewCard = (r) => `<article class="rv-card"><header>${stars()}<span class="rv-g">${G}</span></header><p>“${esc(r.q)}”</p><div class="rv-by"><span class="rv-av">${esc(r.by.replace(/[^A-Za-z]/g, '').charAt(0))}</span><span><b>${esc(r.by)}</b><small>${esc(r.t)}</small></span></div></article>`;
   const proofBox = (list) => `<div class="proof">${list.map((r) => `<figure class="pq"><q>${esc(r.q)}</q><figcaption class="by">${stars()}<span>${esc(r.by)}, Google review</span></figcaption></figure>`).join('')}</div>`;
-  /* ---- Google review cards (six promises only): short, wide, stacked ---- */
+  /* ---- Google review cards (biggest-worries section only): short, wide, stacked ---- */
   const gCard = (r) => { const [meta, , hl] = c.gmeta[r.by]; let q = esc(r.q); if (hl) q = q.replace(esc(hl), `<mark>${esc(hl)}</mark>`);
     return `<article class="gr"><p>“${q}”</p><div class="gr-f"><span class="gr-av" aria-hidden="true">${esc(r.by.replace(/[^A-Za-z]/g, '').charAt(0))}</span><span class="gr-who"><b>${esc(r.by)}</b><small>${/Local Guide/.test(meta) ? 'Local Guide · ' : ''}Google review</small></span>${stars()}<span class="gr-g" title="Google review">${G}</span></div></article>`; };
   const gProof = (list) => `<div class="gproof">${list.map(gCard).join('')}</div>`;

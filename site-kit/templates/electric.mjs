@@ -275,7 +275,7 @@ blockquote.mission cite{display:block;margin-top:14px;font-style:normal;font-siz
 .rv-meta a svg{width:15px;height:15px}
 .rv-row{position:relative;overflow:hidden;padding:10px 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .rv-row{cursor:grab}.rv-row.drag{cursor:grabbing}
-.rv-track{display:flex;gap:18px;width:max-content;will-change:transform}
+.rv-track{display:flex;gap:18px;padding-right:18px;width:max-content;will-change:transform}
 .rv-card{width:clamp(290px,30vw,400px);flex:none;padding:26px 26px 22px;border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 92%,transparent),color-mix(in srgb,var(--bg2) 60%,transparent));border:1px solid var(--hair);display:flex;flex-direction:column;gap:18px;transition:border-color .4s,transform .5s var(--ease)}
 .rv-card:hover{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
 .rv-card header{display:flex;justify-content:space-between;align-items:center}
@@ -315,10 +315,20 @@ blockquote.mission cite{display:block;margin-top:14px;font-style:normal;font-siz
   .map-hint{bottom:auto;top:310px}
   .map-panel{position:relative;inset:auto;width:auto;order:2;border-radius:0;border:0;border-top:1px solid var(--hair)}
 }
+/* touch: hero opens on a timer once scrolling starts; transitions run on the GPU */
+.hero.hero-touch{height:165vh}
+.hero-touch.hx .hc,.hero-touch.hx .hero-inner{transition:transform 1.2s cubic-bezier(.3,.7,.2,1)}
+.hero-touch.hx .hero-copy{transition:opacity .75s ease,transform 1.1s var(--ease)}
+.hero-touch.open .hero-copy{opacity:0;transform:translate3d(0,-90px,0);pointer-events:none}
+.hero-touch.hx .hero-cap{transition:opacity .8s var(--ease) .55s,transform 1s var(--ease) .55s}
+.hero-touch.open .hero-cap{opacity:1;transform:none}
+.hero-touch.hx .hint{transition:opacity .3s}
+.hero-touch.open .hint{opacity:0}
 /* ---------- performance + colour overrides of engine layers ---------- */
 nav::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 68%,transparent),transparent)}
 .grade{mix-blend-mode:normal;background:radial-gradient(132% 112% at 50% 36%,transparent 55%,oklch(0.1 0.012 150 / .24) 100%)}
 .site-foot.fx-off .footfx *{animation-play-state:paused}
+.hue.still i{translate:none;will-change:auto}
 @media (hover:none),(pointer:coarse){
   .grain{display:none}
   .hero-media img{transform:none}
@@ -697,8 +707,15 @@ ${sprite()}${logoSym}
 
   /* ---------- hero clip-expand (transform-only, so tablets stay smooth) ---------- */
   const hero=$('#top'),copy=$('#heroCopy'),media=$('#heroMedia'),frames=media?$$('.hc',media):[],inner=$('#heroInner'),heroImg=$('#heroInner img'),cap=$('#heroCap'),hint=$('#hint');
-  let topInset=0,heroH=0,mW=1,mH=1,heroP=-1;
-  function measure(){topInset=Math.min(innerHeight*.8,copy.offsetTop+copy.offsetHeight+(innerWidth<720?20:34));heroH=hero.offsetHeight;mW=media.offsetWidth||1;mH=media.offsetHeight||1;heroP=-1;}
+  let topInset=0,heroH=0,mW=1,mH=1,heroP=-1,heroOpen=null;
+  function measure(){topInset=Math.min(innerHeight*.8,copy.offsetTop+copy.offsetHeight+(innerWidth<720?20:34));heroH=hero.offsetHeight;mW=media.offsetWidth||1;mH=media.offsetHeight||1;heroP=-1;heroOpen=null;}
+  // photo window at progress e (0 = framed, 1 = full screen): four rounded frames that only slide, one per corner
+  const mv=(el,a,c)=>{el.style.transform='translate3d('+a.toFixed(1)+'px,'+c.toFixed(1)+'px,0)';};
+  function setHero(e,vw,vh){const P=30,o=P*e*e*e,x=(vw<720?12:vw*.04)*(1-e),t=topInset*(1-e),b=(vh*.03)*(1-e);
+    const L=x-o,T=t-o,dx=2*(o-x-P),dy=2*(o-P)-t-b;
+    mv(frames[0],L,T);mv(frames[1],dx,dy);mv(frames[2],0,-dy);mv(frames[3],-dx,dy);mv(inner,-L,-T-dy);}
+  // touch devices: the hero opens as a timed animation the GPU runs by itself (no script per scroll frame)
+  if(touch&&hero){hero.classList.add('hero-touch');if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('hx')));}
 
   /* ---------- parallax + circuits ---------- */
   const parEls=touch?[]:$$('[data-par]'),band=touch?null:$('#bandImg'),stdList=$('#stdList'),stdFill=$('#stdFill'),stdItems=$$('.std-item'),steps=$('#steps'),stepsFill=$('#stepsFill'),stepEls=$$('.step');
@@ -716,14 +733,11 @@ ${sprite()}${logoSym}
     // write phase
     if(hero){
       const p=reduce?1:clamp(-hTop/(heroH-vh));
-      if(p!==heroP){heroP=p;
+      if(touch){const o=p>.015;if(o!==heroOpen){heroOpen=o;setHero(o?1:0,vw,vh);hero.classList.toggle('open',o);}}
+      else if(p!==heroP){heroP=p;
         const e=ease(clamp(p/.72));
-        // photo window edges: left L, top T, right/bottom inset x/b; corners slide 30px past the screen edge as it fills
-        const P=30,o=P*e*e*e,x=(vw<720?12:vw*.04)*(1-e),t=topInset*(1-e),b=(vh*.03)*(1-e);
-        const L=x-o,T=t-o,dx=2*(o-x-P),dy=2*(o-P)-t-b;
-        const mv=(el,a,c)=>{el.style.transform='translate3d('+a.toFixed(1)+'px,'+c.toFixed(1)+'px,0)';};
-        mv(frames[0],L,T);mv(frames[1],dx,dy);mv(frames[2],0,-dy);mv(frames[3],-dx,dy);mv(inner,-L,-T-dy);
-        if(!touch)heroImg.style.transform='scale('+(1.18-.18*e).toFixed(4)+')';
+        setHero(e,vw,vh);
+        heroImg.style.transform='scale('+(1.18-.18*e).toFixed(4)+')';
         copy.style.opacity=clamp(1-p*2.6);copy.style.transform='translate3d(0,'+(-p*140).toFixed(1)+'px,0)';
         const cp=clamp((p-.5)/.3);cap.style.opacity=cp;cap.style.transform='translate3d(0,'+(30*(1-cp)).toFixed(1)+'px,0)';
         if(hint)hint.style.opacity=p>.03?0:.8;
@@ -764,24 +778,34 @@ ${sprite()}${logoSym}
     });
   }
 
-  /* ---------- reviews: auto-rotating, draggable, inertial marquee ---------- */
+  /* ---------- reviews: auto-rotating, draggable, inertial marquee ----------
+     The rotation is a Web Animation, so the GPU runs it without any script per frame.
+     Script only steps in while someone drags or flicks it, then hands the loop back. */
   $$('.rv-row').forEach(row=>{
-    const track=$('.rv-track',row),dir=+row.dataset.dir,base=dir*(+row.dataset.speed)/1000; // px per ms
-    let W=track.scrollWidth/2,x=dir>0?-W:0,v=base,drag=false,lastX=0,lastT=0,hover=false,moved=0,visible=true;
-    const wrap=()=>{while(x<=-W)x+=W;while(x>0)x-=W;};
-    new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(row);
-    addEventListener('resize',()=>{W=track.scrollWidth/2;});
-    let prevT=performance.now();
-    (function loop(now){const dt=Math.min(48,now-prevT);prevT=now;
-      if(!drag&&visible){const goal=hover&&fine?base*.18:base;v+=(goal-v)*Math.min(1,dt*.004);x+=v*dt;wrap();}
-      if(visible||drag)track.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';requestAnimationFrame(loop);})(prevT);
-    row.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=true;moved=0;lastX=e.clientX;lastT=performance.now();v=0;row.classList.add('drag');row.setPointerCapture(e.pointerId);});
-    row.addEventListener('pointermove',e=>{
-      if(!drag)return;const now=performance.now(),dx=e.clientX-lastX;moved+=Math.abs(dx);x+=dx;wrap();const dt=Math.max(1,now-lastT);v=v*.5+(dx/dt)*.5;lastX=e.clientX;lastT=now;});
-    const up=e=>{if(!drag)return;drag=false;row.classList.remove('drag');v=clamp(v,-2.4,2.4);};
+    const track=$('.rv-track',row),dir=+row.dataset.dir,speed=+row.dataset.speed; // px per second
+    let W=1,D=1,anim=null,drag=false,glide=0,visible=false,hover=false,lastX=0,lastT=0,v=0,moved=0;
+    const pos=()=>{const f=(anim?anim.currentTime%D:0)/D;return dir<0?-f*W:-(1-f)*W;}; // current x in (-W,0]
+    const seek=x=>{x%=W;if(x>0)x-=W;const f=-x/W;anim.currentTime=(dir<0?f:1-f)*D;};
+    const rate=()=>hover&&fine?.18:1;
+    const setRate=()=>{if(anim.updatePlaybackRate)anim.updatePlaybackRate(rate());else anim.playbackRate=rate();};
+    const go=()=>{if(!anim||drag||glide)return;if(visible){setRate();anim.play();}else anim.pause();};
+    function build(){const x=anim?pos():0;if(anim)anim.cancel();W=track.scrollWidth/2;D=W/speed*1000;
+      const a='translate3d(0,0,0)',b='translate3d('+(-W)+'px,0,0)';
+      anim=track.animate(dir<0?[{transform:a},{transform:b}]:[{transform:b},{transform:a}],{duration:D,iterations:Infinity,easing:'linear'});
+      anim.pause();seek(x);go();}
+    build();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(build,200);});
+    new IntersectionObserver(es=>{visible=es[0].isIntersecting;go();}).observe(row);
+    row.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=true;cancelAnimationFrame(glide);glide=0;moved=0;v=0;lastX=e.clientX;lastT=performance.now();anim.pause();row.classList.add('drag');row.setPointerCapture(e.pointerId);});
+    row.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),dx=e.clientX-lastX,dt=Math.max(1,now-lastT);
+      moved+=Math.abs(dx);seek(pos()+dx);v=v*.5+(dx/dt)*.5;lastX=e.clientX;lastT=now;});
+    const up=()=>{if(!drag)return;drag=false;row.classList.remove('drag');v=clamp(v,-2.4,2.4);
+      // flick: coast to a stop, then the GPU loop takes over again from wherever it landed
+      let prev=performance.now();const step=now=>{const dt=Math.min(48,now-prev);prev=now;v*=Math.pow(.994,dt);seek(pos()+v*dt);
+        if(Math.abs(v)>.02){glide=requestAnimationFrame(step);}else{glide=0;go();}};
+      glide=requestAnimationFrame(step);};
     row.addEventListener('pointerup',up);row.addEventListener('pointercancel',up);
-    row.addEventListener('mouseenter',()=>{hover=true;});
-    row.addEventListener('mouseleave',()=>{hover=false;});
+    row.addEventListener('mouseenter',()=>{hover=true;if(!drag&&!glide)setRate();});
+    row.addEventListener('mouseleave',()=>{hover=false;if(!drag&&!glide)setRate();});
     row.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();}},true);
   });
 
@@ -791,7 +815,8 @@ ${sprite()}${logoSym}
 
   /* ---------- green glow layer follows scroll progress ---------- */
   const hue=$('.hue');
-  if(hue){let tk=0;const upd=()=>{tk=0;const h=document.documentElement.scrollHeight-innerHeight;hue.style.setProperty('--p',(h>0?scrollY/h:0).toFixed(4));};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd);},{passive:true});upd();}
+  if(hue&&touch)hue.classList.add('still');
+  else if(hue){let tk=0;const upd=()=>{tk=0;const h=document.documentElement.scrollHeight-innerHeight;hue.style.setProperty('--p',(h>0?scrollY/h:0).toFixed(4));};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd);},{passive:true});upd();}
 
   /* ---------- FAQ accordion ---------- */
   $$('.qa button').forEach(b=>b.addEventListener('click',()=>{const qa=b.closest('.qa'),open=!qa.classList.contains('open');qa.classList.toggle('open',open);b.setAttribute('aria-expanded',open);}));

@@ -1,0 +1,7 @@
+.claude/
+.vercel
+.DS_Store
+node_modules/
+.env
+.env.local
+site-kit/stock/

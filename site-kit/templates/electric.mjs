@@ -119,7 +119,7 @@ section{position:relative}
 #loader.exit .ld-top{transform:translateY(-101%)}#loader.exit .ld-bot{transform:translateY(101%)}
 .ld-core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .5s,transform .9s var(--ease)}
 #loader.exit .ld-core{opacity:0;transform:scale(.94)}
-.ld-mark{width:min(300px,58vw);height:auto;overflow:visible}
+.ld-mark{width:min(440px,78vw);height:auto;overflow:visible}
 .ld-mark path{fill-opacity:0;stroke:var(--accent);stroke-width:9;stroke-linejoin:round;transition:fill-opacity .7s var(--ease),stroke-opacity .7s}
 .ld-mark .ld-d{fill:var(--ink)}.ld-mark .ld-g{fill:var(--accent)}
 .ld-mark.filled path{fill-opacity:1;stroke-opacity:0}
@@ -475,7 +475,7 @@ ${sprite()}${logoSym}
 <div id="loader" aria-hidden="true">
   <div class="ld-panel ld-top"></div><div class="ld-panel ld-bot"></div>
   <div class="ld-core">
-    <svg class="ld-mark" viewBox="${L.mark.vb}"><g transform="${L.mark.tr}"><path class="ld-d" d="${L.mark.dark[0]}"/><path class="ld-g" d="${L.mark.green[0]}"/><circle class="ld-spark" r="30" cx="-999" cy="-999"/></g></svg>
+    <svg class="ld-mark" viewBox="${L.full.vb}"><g transform="${L.full.tr}"><path class="ld-d" d="${L.full.dark[0]}"/><path class="ld-g" d="${L.full.green[0]}"/><circle class="ld-spark" r="30" cx="-999" cy="-999"/></g></svg>
     <div class="ld-meter"><span class="ld-num">000</span><span>V</span></div>
     <div class="ld-bar"><i></i></div>
     <div class="ld-lab">Energizing</div>

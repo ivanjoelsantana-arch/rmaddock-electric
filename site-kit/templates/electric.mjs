@@ -66,7 +66,7 @@ html body{cursor:auto}.cur,.cur-r{display:none!important}
   --disp:'Archivo',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--sans:'Archivo',system-ui,sans-serif;
   --gut:clamp(16px,4vw,56px);--max:1240px;--ease:cubic-bezier(.16,1,.3,1);--navh:76px}
 html{background:var(--bg)}
-body{background:transparent;color:var(--ink);font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-stretch:100%}
+body{background:transparent;color:var(--ink);font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;font-stretch:100%}
 body::before{content:"";position:fixed;inset:-12%;z-index:-2;pointer-events:none;background:
   radial-gradient(60% 50% at 50% -8%,oklch(0.42 0.09 148 / 0.272),transparent 70%),
   radial-gradient(45% 55% at 105% 60%,oklch(0.38 0.07 165 / 0.238),transparent 70%),
@@ -320,8 +320,10 @@ blockquote.mission cite{display:block;margin-top:14px;font-style:normal;font-siz
   .map-hint{bottom:auto;top:310px}
   .map-panel{position:relative;inset:auto;width:auto;order:2;border-radius:0;border:0;border-top:1px solid var(--hair)}
 }
-/* touch: hero opens on a timer once scrolling starts; transitions run on the GPU */
-.hero.hero-touch{height:165vh}
+/* touch: no pinned runway (iOS can unpin it and leave an empty stretch); the hero is one screen tall
+   and opens on a timer once scrolling starts, with transitions the GPU runs by itself */
+.hero.hero-touch{height:auto}
+.hero-touch .hero-pin{position:relative}
 .hero-touch.hx .hc,.hero-touch.hx .hero-inner{transition:transform 1.2s cubic-bezier(.3,.7,.2,1)}
 .hero-touch.hx .hero-copy{transition:opacity .75s ease,transform 1.1s var(--ease)}
 .hero-touch.open .hero-copy{opacity:0;transform:translate3d(0,-90px,0);pointer-events:none}
@@ -673,10 +675,15 @@ ${sprite()}${logoSym}
 
   /* ---------- loader: current traces the mark, meter climbs to 240V, power on ---------- */
   const loader=$('#loader');
-  function ready(){D.body.classList.add('ready','power');setTimeout(()=>D.body.classList.add('powered'),2200);if(lenis)lenis.start();root.style.overflow='';}
+  // scroll is held still while the loader runs by cancelling input, never by toggling overflow (iOS can leave pinned elements broken after that)
+  const keys=new Set(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Spacebar']);
+  const hold=e=>{if(e.type!=='keydown'||keys.has(e.key))e.preventDefault();};
+  const lockOpts={passive:false,capture:true};
+  function lock(on){['wheel','touchmove','keydown'].forEach(t=>on?window.addEventListener(t,hold,lockOpts):window.removeEventListener(t,hold,lockOpts));}
+  function ready(){lock(false);D.body.classList.add('ready','power');setTimeout(()=>D.body.classList.add('powered'),2200);if(lenis)lenis.start();}
   if(reduce||!loader){if(loader)loader.remove();ready();}
   else{
-    if(lenis)lenis.stop();root.style.overflow='hidden';
+    if(lenis)lenis.stop();lock(true);
     const svg=$('.ld-mark',loader),paths=$$('path',svg),spark=$('.ld-spark',svg),num=$('.ld-num',loader),bar=$('.ld-bar i',loader),lab=$('.ld-lab',loader),core=$('.ld-core',loader);
     const lens=paths.map(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l;return l;});
     const g=paths[1],gl=lens[1];
@@ -737,16 +744,15 @@ ${sprite()}${logoSym}
     const tr=steps?steps.getBoundingClientRect():null;
     // write phase
     if(hero){
-      const p=reduce?1:clamp(-hTop/(heroH-vh));
-      if(touch){const o=p>.015;if(o!==heroOpen){heroOpen=o;setHero(o?1:0,vw,vh);hero.classList.toggle('open',o);}}
-      else if(p!==heroP){heroP=p;
+      if(touch){const o=reduce||hTop<-8;if(o!==heroOpen){heroOpen=o;setHero(o?1:0,vw,vh);hero.classList.toggle('open',o);}}
+      else{const p=reduce?1:clamp(-hTop/(heroH-vh));if(p!==heroP){heroP=p;
         const e=ease(clamp(p/.72));
         setHero(e,vw,vh);
         heroImg.style.transform='scale('+(1.18-.18*e).toFixed(4)+')';
         copy.style.opacity=clamp(1-p*2.6);copy.style.transform='translate3d(0,'+(-p*140).toFixed(1)+'px,0)';
         const cp=clamp((p-.5)/.3);cap.style.opacity=cp;cap.style.transform='translate3d(0,'+(30*(1-cp)).toFixed(1)+'px,0)';
         if(hint)hint.style.opacity=p>.03?0:.8;
-      }
+      }}
     }
     // lit words
     if(lr){const p=clamp((vh*.82-lr.top)/(lr.height+vh*.3));const n=Math.round(p*words.length*1.08);
@@ -773,7 +779,7 @@ ${sprite()}${logoSym}
     $$('[data-reveal],[data-split]').forEach(n=>io2.observe(n));}
 
   /* ---------- clip reveals ---------- */
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -10% 0px',threshold:.12});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),touch?{rootMargin:'0px 0px -3% 0px',threshold:0}:{rootMargin:'0px 0px -10% 0px',threshold:.12});
   $$('[data-clip]').forEach(el=>io.observe(el));
 
   /* ---------- services cursor preview ---------- */

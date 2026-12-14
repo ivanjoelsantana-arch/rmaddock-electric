@@ -454,6 +454,7 @@ form.quote .btn{justify-self:start;border:0;cursor:pointer;margin-top:6px;font-f
   .hero-btns .l-long{display:none}.hero-btns .l-short{display:inline}
   .hero-sub b{display:none}.live{font-size:12px}
   .hero-top .k{font-size:10.5px;letter-spacing:.14em;font-stretch:112%}
+  .band img{object-position:8% 62%} /* phones: show the back of the van with the green logo */
   .photos{padding:0 18% 30% 0}
   .ph-sub{width:52%;border-width:5px}
   .ph figcaption{left:10px;right:10px;bottom:10px;font-size:11.5px;padding:6px 10px;border-radius:12px;width:max-content;max-width:calc(100% - 20px);line-height:1.3}

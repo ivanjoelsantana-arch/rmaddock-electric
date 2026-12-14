@@ -95,6 +95,11 @@ b{font-weight:600;color:var(--ink)}
 .k::before{content:"";width:18px;height:1px;background:currentColor;opacity:.8}
 .h2{font-family:var(--disp);font-stretch:108%;font-weight:600;font-size:clamp(34px,5.2vw,74px);line-height:1.02;letter-spacing:-.03em;margin:18px 0 0}
 .h2 em{font-size:1.08em;line-height:.9}
+/* heading line reveals: each line is a mask; give it room below so descenders (g, p, y) are never cut,
+   without moving the layout (padding and negative margin cancel), and start the hidden text further down so it stays hidden */
+[data-split] .split-line{padding-bottom:.28em;margin-bottom:-.28em}
+[data-split] .split-line>span{transform:translateY(145%)}
+[data-split] .split-line.in>span{transform:none}
 .reilly .h2,.std .h2,.faq .h2{font-size:clamp(34px,4vw,58px)}
 .lede{color:var(--muted);font-size:clamp(16px,1.35vw,19px);max-width:56ch}
 section{position:relative}

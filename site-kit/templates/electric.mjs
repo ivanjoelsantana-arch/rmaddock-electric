@@ -98,7 +98,12 @@ b{font-weight:600;color:var(--ink)}
 .reilly .h2,.std .h2,.faq .h2{font-size:clamp(34px,4vw,58px)}
 .lede{color:var(--muted);font-size:clamp(16px,1.35vw,19px);max-width:56ch}
 section{position:relative}
-.sec{padding:clamp(96px,15vh,180px) 0}
+:root{--sp:clamp(76px,calc(6vw + 40px),140px)}
+/* each section only pads its top, so the space between any two sections is always exactly --sp */
+.sec{padding:var(--sp) 0 0}
+.problem{padding-top:max(10px,calc(var(--sp) - clamp(40px,9vh,96px)))} /* the hero caption already sits above the faded bottom of the photo */
+.band+.sec{padding-top:calc(var(--sp) - clamp(36px,7vh,90px))} /* band caption already sits above its own bottom edge */
+.band{margin-top:calc(var(--sp) * .75)} /* its top edge already fades in from the page colour */
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 28px;border-radius:999px;font-weight:600;font-size:15.5px;font-stretch:105%;letter-spacing:.01em;transition:background .35s,color .35s,box-shadow .35s,border-color .35s,transform .45s var(--ease);white-space:nowrap}
@@ -287,7 +292,7 @@ blockquote.mission cite{display:block;margin-top:14px;font-style:normal;font-siz
 .rv-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:600;font-size:14px;color:var(--bg);background:var(--accent)}
 
 /* ---------- visit / map ---------- */
-.visit{padding-top:clamp(30px,6vh,70px)}
+.visit{padding-bottom:var(--sp)}
 .map-card{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--hair);min-height:min(78vh,620px);background:var(--bg2);isolation:isolate}
 .map-card iframe{position:absolute;inset:-60px 0 0;width:100%;height:calc(100% + 60px);border:0;filter:grayscale(1) invert(.92) contrast(.88) brightness(.95)}
 .map-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--accent);mix-blend-mode:color;opacity:.3}
@@ -382,7 +387,7 @@ nav::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 68%,tr
 .step.on .num{border-color:var(--accent);color:var(--bg);background:var(--accent);box-shadow:0 0 30px -4px var(--glow)}
 .step h3{font-family:var(--disp);font-stretch:108%;font-weight:600;font-size:clamp(22px,2vw,28px);line-height:1.1;letter-spacing:-.02em;margin:26px 0 10px}
 .step p{color:var(--muted);margin:0;max-width:34ch}
-.offer{margin-top:clamp(90px,14vh,160px);position:relative;border-radius:32px;border:1px solid var(--hair);background:radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 60%),radial-gradient(60% 80% at 100% 100%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 60%),color-mix(in srgb,var(--bg2) 70%,transparent);padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);overflow:hidden}
+.offer{margin-top:var(--sp);position:relative;border-radius:32px;border:1px solid var(--hair);background:radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 60%),radial-gradient(60% 80% at 100% 100%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 60%),color-mix(in srgb,var(--bg2) 70%,transparent);padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);overflow:hidden}
 .offer .h2{font-size:clamp(32px,4.2vw,60px)}
 .offer>div>p{color:var(--muted);margin:22px 0 0;max-width:46ch}
 .offer>div>p b{font-weight:500}
@@ -411,7 +416,7 @@ form.quote .btn{justify-self:start;border:0;cursor:pointer;margin-top:6px;font-f
 .f-ok.on{display:block}
 
 /* ---------- footer ---------- */
-.site-foot{border-top:1px solid var(--hair);padding:clamp(90px,14vh,150px) 0 34px;min-height:560px;background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.site-foot{border-top:1px solid var(--hair);padding:var(--sp) 0 34px;min-height:560px;background:color-mix(in srgb,var(--bg) 94%,transparent)}
 .site-foot .footfx .aurora{opacity:.55;bottom:-80%}
 .f-top{display:grid;grid-template-columns:1.3fr .7fr .7fr .7fr;gap:clamp(28px,4vw,60px)}
 .f-top .logo{height:auto;width:min(340px,80%)}
@@ -520,7 +525,7 @@ ${sprite()}${logoSym}
   </div>
 </div></section>
 
-<section class="sec reilly" id="reilly" style="padding-top:0"><div class="wrap grid">
+<section class="sec reilly" id="reilly"><div class="wrap grid">
   <div class="photos">
     <figure class="ph ph-main" data-clip data-par="-0.05"><img src="assets/reilly-van.webp" alt="Reilly Maddock holding his baby beside the green RMaddock Electric van" loading="lazy"><figcaption>${c.reilly.cap1}</figcaption></figure>
     <figure class="ph ph-sub" data-clip data-par="0.08"><img src="assets/reilly-site.webp" alt="Reilly Maddock in a hard hat on a large construction site" loading="lazy"><figcaption>${c.reilly.cap2}</figcaption></figure>
@@ -552,7 +557,7 @@ ${sprite()}${logoSym}
   </div>
 </div></section>
 
-<section class="sec services" id="services" style="padding-top:0"><div class="wrap">
+<section class="sec services" id="services"><div class="wrap">
   <div class="svc-head">
     <div><span class="k" data-reveal>${c.services.k}</span><h2 class="h2" data-split>${c.services.h}</h2></div>
     <p class="lede" data-reveal>Not sure what you need? You don’t have to be. Describe what’s happening and we’ll figure out the rest, in plain English.</p>
@@ -564,7 +569,7 @@ ${sprite()}${logoSym}
 </div></section>
 <div class="svc-prev" id="svcPrev" aria-hidden="true"><img alt=""></div>
 
-<section class="sec reviews" id="reviews" style="padding-top:0">
+<section class="sec reviews" id="reviews">
   <div class="wrap rv-head">
     <span class="k" data-reveal>${c.reviewsHead.k}</span>
     <h2 class="h2" data-split>${c.reviewsHead.h}</h2>
@@ -573,7 +578,7 @@ ${sprite()}${logoSym}
   <div class="rv-row" data-dir="-1" data-speed="36"><div class="rv-track">${c.reviews.map(reviewCard).join('')}${c.reviews.map(reviewCard).join('')}</div></div>
 </section>
 
-<section class="sec faq" id="faq" style="padding-top:clamp(40px,8vh,90px)"><div class="wrap grid">
+<section class="sec faq" id="faq"><div class="wrap grid">
   <div class="side">
     <span class="k" data-reveal>${c.faqHead.k}</span>
     <h2 class="h2" data-split>${c.faqHead.h}</h2>
@@ -585,7 +590,7 @@ ${sprite()}${logoSym}
   </div>
 </div></section>
 
-<section class="sec process" id="quote" style="padding-top:clamp(40px,8vh,90px)"><div class="wrap">
+<section class="sec process" id="quote"><div class="wrap">
   <span class="k" data-reveal>${c.process.k}</span>
   <h2 class="h2" data-split>${c.process.h}</h2>
   <div class="steps" id="steps">
@@ -761,6 +766,11 @@ ${sprite()}${logoSym}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{measure();req();});
   measure();frame();
   if(D.fonts&&D.fonts.ready)D.fonts.ready.then(()=>{measure();req();});
+
+  /* ---------- earlier reveals: fire as soon as an element enters the screen (engine waits until it is well inside) ---------- */
+  if(!reduce){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io2.unobserve(t);
+    if(t.hasAttribute('data-split'))$$('.split-line',t).forEach((l,i)=>setTimeout(()=>l.classList.add('in'),i*90));else t.classList.add('in');}),{rootMargin:'0px 0px -3% 0px',threshold:0});
+    $$('[data-reveal],[data-split]').forEach(n=>io2.observe(n));}
 
   /* ---------- clip reveals ---------- */
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -10% 0px',threshold:.12});

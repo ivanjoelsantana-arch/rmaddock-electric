@@ -527,10 +527,6 @@ ${sprite()}${logoSym}
   <h2 class="h2" data-split>${c.problem.h}</h2>
   <p class="lit" id="lit">${esc(c.problem.story)}</p>
   <p class="turn" data-split>${c.problem.turn}</p>
-  <div class="signs" data-reveal>
-    <div><span class="k">${c.problem.signsK}</span><h3>${c.problem.signsH}</h3>${callBtn()}</div>
-    <ul>${c.problem.signs.map(s => `<li>${I.bolt}<span>${esc(s)}</span></li>`).join('')}</ul>
-  </div>
 </div></section>
 
 <section class="sec services" id="services"><div class="wrap">
@@ -542,6 +538,10 @@ ${sprite()}${logoSym}
     ${c.services.items.map((s, i) => `<div class="svc" data-reveal${s.img ? ` data-img="assets/${s.img}.webp"` : ''}><span class="i">${pad(i + 1)}</span><h3>${s.n}</h3><p>${s.p}</p><span class="tag">${s.tag}</span></div>`).join('\n    ')}
   </div>
   <div class="svc-cta" data-reveal><span>Don’t see your job here? If it runs on electricity, ask us.</span><a class="btn btn-ghost" href="#quote" data-magnetic><span>Describe your job</span>${I.arrow}</a></div>
+  <div class="signs" data-reveal>
+    <div><span class="k">${c.problem.signsK}</span><h3>${c.problem.signsH}</h3>${callBtn()}</div>
+    <ul>${c.problem.signs.map(s => `<li>${I.bolt}<span>${esc(s)}</span></li>`).join('')}</ul>
+  </div>
 </div></section>
 <div class="svc-prev" id="svcPrev" aria-hidden="true"><img alt=""></div>
 

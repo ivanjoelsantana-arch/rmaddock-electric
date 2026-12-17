@@ -497,7 +497,7 @@ ${sprite()}${logoSym}
 
 <nav id="nav" aria-label="Main">
   <a href="#top" aria-label="${esc(B.name)} home">${logo()}</a>
-  <div class="nl"><a href="#standard">Why RME</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#quote">Free quote</a></div>
+  <div class="nl"><a href="#services">Services</a><a href="#standard">Why RME</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#quote">Free quote</a></div>
   ${callBtn('', B.phone)}
 </nav>
 
@@ -553,18 +553,6 @@ ${sprite()}${logoSym}
   <div class="cap"><div class="wrap"><span class="k" data-reveal>${c.band.k}</span><h2 class="h2" data-split>${c.band.h}</h2><p data-reveal>${c.band.p}</p></div></div>
 </section>
 
-<section class="sec std" id="standard"><div class="wrap grid">
-  <div class="side">
-    <span class="k" data-reveal>${c.standard.k}</span>
-    <h2 class="h2" data-split>${c.standard.h}</h2>
-    <div data-reveal>${callBtn()}</div>
-  </div>
-  <div class="std-list" id="stdList">
-    <div class="std-line"><i id="stdFill"></i></div>
-    ${c.standard.items.map((s, i) => `<div class="std-item" data-reveal><span class="node"></span><span class="n">${pad(i + 1)}</span><h3>${s.h}</h3><p>${s.p}</p>${gProof(s.proofs)}</div>`).join('\n    ')}
-  </div>
-</div></section>
-
 <section class="sec services" id="services"><div class="wrap">
   <div class="svc-head">
     <div><span class="k" data-reveal>${c.services.k}</span><h2 class="h2" data-split>${c.services.h}</h2></div>
@@ -576,6 +564,18 @@ ${sprite()}${logoSym}
   <div class="svc-cta" data-reveal><span>Don’t see your job here? If it runs on electricity, ask us.</span><a class="btn btn-ghost" href="#quote" data-magnetic><span>Describe your job</span>${I.arrow}</a></div>
 </div></section>
 <div class="svc-prev" id="svcPrev" aria-hidden="true"><img alt=""></div>
+
+<section class="sec std" id="standard"><div class="wrap grid">
+  <div class="side">
+    <span class="k" data-reveal>${c.standard.k}</span>
+    <h2 class="h2" data-split>${c.standard.h}</h2>
+    <div data-reveal>${callBtn()}</div>
+  </div>
+  <div class="std-list" id="stdList">
+    <div class="std-line"><i id="stdFill"></i></div>
+    ${c.standard.items.map((s, i) => `<div class="std-item" data-reveal><span class="node"></span><span class="n">${pad(i + 1)}</span><h3>${s.h}</h3><p>${s.p}</p>${gProof(s.proofs)}</div>`).join('\n    ')}
+  </div>
+</div></section>
 
 <section class="sec reviews" id="reviews">
   <div class="wrap rv-head">

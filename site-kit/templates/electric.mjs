@@ -533,6 +533,18 @@ ${sprite()}${logoSym}
   </div>
 </div></section>
 
+<section class="sec services" id="services"><div class="wrap">
+  <div class="svc-head">
+    <div><span class="k" data-reveal>${c.services.k}</span><h2 class="h2" data-split>${c.services.h}</h2></div>
+    <p class="lede" data-reveal>Not sure what you need? You don’t have to be. Describe what’s happening and we’ll figure out the rest, in plain English.</p>
+  </div>
+  <div class="svc-list" id="svcList">
+    ${c.services.items.map((s, i) => `<div class="svc" data-reveal${s.img ? ` data-img="assets/${s.img}.webp"` : ''}><span class="i">${pad(i + 1)}</span><h3>${s.n}</h3><p>${s.p}</p><span class="tag">${s.tag}</span></div>`).join('\n    ')}
+  </div>
+  <div class="svc-cta" data-reveal><span>Don’t see your job here? If it runs on electricity, ask us.</span><a class="btn btn-ghost" href="#quote" data-magnetic><span>Describe your job</span>${I.arrow}</a></div>
+</div></section>
+<div class="svc-prev" id="svcPrev" aria-hidden="true"><img alt=""></div>
+
 <section class="sec reilly" id="reilly"><div class="wrap grid">
   <div class="photos">
     <figure class="ph ph-main" data-clip data-par="-0.05"><img src="assets/reilly-van.webp" alt="Reilly Maddock holding his baby beside the green RMaddock Electric van" loading="lazy"><figcaption>${c.reilly.cap1}</figcaption></figure>
@@ -552,18 +564,6 @@ ${sprite()}${logoSym}
   <img src="assets/van-morden.webp" srcset="assets/van-morden-sm.webp 1200w, assets/van-morden.webp 2400w" sizes="100vw" alt="The RMaddock Electric van parked in front of the Morden clock tower" loading="lazy" id="bandImg">
   <div class="cap"><div class="wrap"><span class="k" data-reveal>${c.band.k}</span><h2 class="h2" data-split>${c.band.h}</h2><p data-reveal>${c.band.p}</p></div></div>
 </section>
-
-<section class="sec services" id="services"><div class="wrap">
-  <div class="svc-head">
-    <div><span class="k" data-reveal>${c.services.k}</span><h2 class="h2" data-split>${c.services.h}</h2></div>
-    <p class="lede" data-reveal>Not sure what you need? You don’t have to be. Describe what’s happening and we’ll figure out the rest, in plain English.</p>
-  </div>
-  <div class="svc-list" id="svcList">
-    ${c.services.items.map((s, i) => `<div class="svc" data-reveal${s.img ? ` data-img="assets/${s.img}.webp"` : ''}><span class="i">${pad(i + 1)}</span><h3>${s.n}</h3><p>${s.p}</p><span class="tag">${s.tag}</span></div>`).join('\n    ')}
-  </div>
-  <div class="svc-cta" data-reveal><span>Don’t see your job here? If it runs on electricity, ask us.</span><a class="btn btn-ghost" href="#quote" data-magnetic><span>Describe your job</span>${I.arrow}</a></div>
-</div></section>
-<div class="svc-prev" id="svcPrev" aria-hidden="true"><img alt=""></div>
 
 <section class="sec std" id="standard"><div class="wrap grid">
   <div class="side">

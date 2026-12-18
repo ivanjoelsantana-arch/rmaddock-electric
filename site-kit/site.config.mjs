@@ -103,6 +103,16 @@ export default {
     'Melissa R.': ['4 reviews', '2 years ago', 'always cleans up after himself'],
     'Darryl C.': ['2 reviews', 'a week ago', 'in and out in less than 10 minutes'],
     'Leah C.': ['2 reviews', '2 years ago', 'always willing to give advice'],
+    // FAQ proofs
+    'Michelle F.': ['', '', 'a very fair evaluation'],
+    'Legion Houses 1&2': ['', '', 'discusses any issues he finds'],
+    'Ken D.': ['', '', 'on a Sunday afternoon and he came out'],
+    'Judy R.': ['', '', 'up and going within an hour and half'],
+    'S. M.': ['', '', 'I would trust him over and over again'],
+    'Parviz S.': ['', '', 'high level of professionalism'],
+    'Carey W.': ['', '', 'Highlighting available incentives and rebates'],
+    'Coral P., Pure Joy Naturals': ['', '', 'didn’t bother our daily work schedule'],
+    'Randy L.': ['', '', 'both at our home and at our business'],
   },
   standard: {
     k: 'The RME Standard',
@@ -122,14 +132,31 @@ export default {
     k: 'What we do',
     h: 'Homes, shops and everything <em>in between.</em>',
     items: [
-      { n: 'Panel & service upgrades', p: 'Stuck on 60, 70 or 100 amps? We’ll tell you honestly whether you need 200, and do it right if you do.', tag: '100 to 200 amp' },
+      { n: 'Panel & service upgrades', p: 'Stuck on 60, 70 or 100 amps? We’ll tell you honestly whether you need 200, and do it right if you do.', tag: '100 to 200 amp', img: 'work-meter' },
       { n: 'EV charger installation', p: 'Level 2 home charging, sized to your panel and wired safely, so you wake up to a full battery.', tag: 'Home charging', img: 'ev-charger' },
       { n: 'Heat pumps, A/C & heaters', p: 'Clean, code-ready wiring for heat pumps, air conditioners and garage heaters. We’ll flag rebates where they apply.', tag: 'Comfort & savings', img: 'heat-pump' },
       { n: 'Generator hookups & surge protection', p: 'Keep the lights on through a prairie storm, and protect your electronics from the next surge.', tag: 'Storm-ready' },
-      { n: 'Renovations & new builds', p: 'Kitchens, basements, islands and brand-new homes. Planned with you, roughed in right, finished clean.', tag: 'Reno to rebuild' },
-      { n: 'Lighting, inside & out', p: 'Pot lights, fixtures, ceiling fans, yard and feature lighting. Yes, even a town sign.', tag: 'Lighting', img: 'hero-sign-sm' },
-      { n: 'Troubleshooting & repairs', p: 'Tripping breakers, dead outlets, half the house out. We find the real problem instead of guessing.', tag: 'Fast diagnosis' },
-      { n: 'Commercial & rental properties', p: 'Offices, shops, restaurants and multi-unit buildings, scheduled around your business and your tenants.', tag: 'Business', img: 'van-morden-sm' },
+      { n: 'Renovations & new builds', p: 'Kitchens, basements, islands and brand-new homes. Planned with you, roughed in right, finished clean.', tag: 'Reno to rebuild', img: 'work-roughin' },
+      { n: 'Lighting, inside & out', p: 'Pot lights, fixtures, ceiling fans, yard and feature lighting. Yes, even a town sign.', tag: 'Lighting', img: 'work-sign' },
+      { n: 'Troubleshooting & repairs', p: 'Tripping breakers, dead outlets, half the house out. We find the real problem instead of guessing.', tag: 'Fast diagnosis', img: 'work-controls' },
+      { n: 'Commercial & rental properties', p: 'Offices, shops, restaurants and multi-unit buildings, scheduled around your business and your tenants.', tag: 'Business', img: 'work-shop' },
+    ],
+  },
+
+  // ---- RECENT WORK (Reilly's own job photos; w: landscape) ----
+  work: {
+    k: 'Recent work',
+    h: 'Real jobs. <em>Real photos.</em>',
+    p: 'No stock photos here. Every picture is RME work, from house rough-ins and service upgrades to a full commercial shop.',
+    items: [
+      { img: 'work-shop', w: 1, t: 'Commercial', h: 'LED lighting for a new shop', alt: 'An electrician on a lift wiring LED lights in a large new steel shop' },
+      { img: 'work-meter', t: 'Service upgrade', h: 'New meter base, wired clean', alt: 'Inside a new meter base with neatly run red, black and white service conductors' },
+      { img: 'work-roughin', t: 'Residential', h: 'House rough-in, done right', alt: 'Electrical wire run neatly through the wood framing of a house during rough-in' },
+      { img: 'work-sign', w: 1, t: 'Lighting', h: 'The MORDEN sign, in full colour', alt: 'The MORDEN sign and mosasaur sculpture lit in rainbow colours at dusk' },
+      { img: 'work-controls', t: 'Commercial', h: 'Control panel, wired neat', alt: 'A commercial control panel with neatly organised wiring and terminal blocks' },
+      { img: 'work-newbuild', t: 'New build', h: 'New build, from the ground up', alt: 'A new building framed and sheathed, with temporary power set up on site' },
+      { img: 'work-trench', t: 'Underground', h: 'Underground feed, trenched and laid', alt: 'A long open trench with red underground electrical cable laid along the bottom' },
+      { img: 'work-office', t: 'Commercial', h: 'Office fit-out, wired and finished', alt: 'A newly finished office hallway with ceiling lights and fresh drywall' },
     ],
   },
 
@@ -191,5 +218,5 @@ export default {
     winter: 'Prairie winter tip: if your breakers trip when the block heater and a space heater run together, don’t wait for the coldest night of the year to find out why.',
   },
 
-  foot: { line: 'Powering the Pembina Valley, <em>one job done right</em> at a time.' },
+  foot: { credit: 'Valley Digital Co.', line: 'Powering the Pembina Valley, <em>one job done right</em> at a time.' },
 };

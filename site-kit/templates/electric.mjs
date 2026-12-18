@@ -35,7 +35,7 @@ export const page = (c) => {
   const reviewCard = (r) => `<article class="rv-card"><header>${stars()}<span class="rv-g">${G}</span></header><p>“${esc(r.q)}”</p><div class="rv-by"><span class="rv-av">${esc(r.by.replace(/[^A-Za-z]/g, '').charAt(0))}</span><span><b>${esc(r.by)}</b><small>${esc(r.t)}</small></span></div></article>`;
   const proofBox = (list) => `<div class="proof">${list.map((r) => `<figure class="pq"><q>${esc(r.q)}</q><figcaption class="by">${stars()}<span>${esc(r.by)}, Google review</span></figcaption></figure>`).join('')}</div>`;
   /* ---- Google review cards (biggest-worries section only): short, wide, stacked ---- */
-  const gCard = (r) => { const [meta, , hl] = c.gmeta[r.by]; let q = esc(r.q); if (hl) q = q.replace(esc(hl), `<mark>${esc(hl)}</mark>`);
+  const gCard = (r) => { const [meta = '', , hl] = c.gmeta[r.by] || []; let q = esc(r.q); if (hl) q = q.replace(esc(hl), `<mark>${esc(hl)}</mark>`);
     return `<article class="gr"><p>“${q}”</p><div class="gr-f"><span class="gr-av" aria-hidden="true">${esc(r.by.replace(/[^A-Za-z]/g, '').charAt(0))}</span><span class="gr-who"><b>${esc(r.by)}</b><small>${/Local Guide/.test(meta) ? 'Local Guide · ' : ''}Google review</small></span>${stars()}<span class="gr-g" title="Google review">${G}</span></div></article>`; };
   const gProof = (list) => `<div class="gproof">${list.map(gCard).join('')}</div>`;
   const ld = {
@@ -296,6 +296,18 @@ blockquote.mission cite{display:block;margin-top:14px;font-style:normal;font-siz
 .rv-by small{display:block;font-size:12.5px;color:var(--dim)}
 .rv-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:600;font-size:14px;color:var(--bg);background:var(--accent)}
 
+/* ---------- recent work: real job photos on the same draggable marquee ---------- */
+.work{overflow:hidden}
+.work-head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,6vh,64px)}
+.work-head .lede{justify-self:end}
+.wk{position:relative;flex:none;height:clamp(320px,46vh,460px);aspect-ratio:3/4;margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--hair);background:var(--bg2)}
+.wk.wide{aspect-ratio:4/3}
+.wk img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;transition:transform 1.4s var(--ease)}
+.wk:hover img{transform:scale(1.04)}
+.wk figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 90%,transparent));display:flex;flex-direction:column;gap:5px}
+.wk figcaption small{font-size:11px;font-weight:600;font-stretch:118%;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.wk figcaption span{font-family:var(--disp);font-stretch:106%;font-weight:600;font-size:17px;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+
 /* ---------- visit / map ---------- */
 .visit{padding-bottom:var(--sp)}
 .map-card{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--hair);min-height:min(78vh,620px);background:var(--bg2);isolation:isolate}
@@ -373,7 +385,7 @@ nav::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 68%,tr
 /* native-style Google review card (white card only, page stays dark) */
 .gproof{display:flex;flex-direction:column;gap:14px;margin:26px 0 0}
 .gr{--g-ink:oklch(0.22 0.01 150);--g-txt:oklch(0.3 0.01 150);--g-mute:oklch(0.55 0.012 150);background:oklch(0.985 0.004 140);color:var(--g-txt);border:1px solid oklch(0.9 0.008 140);border-radius:22px;padding:24px 28px 22px;box-shadow:0 18px 40px -22px oklch(0.08 0.01 150 / .75)}
-.std-item .gr p{margin:0;max-width:none;font-size:clamp(16px,1.25vw,18.5px);line-height:1.62;color:var(--g-ink)}
+.std-item .gr p,.qa .ans .gr p{margin:0;max-width:none;font-size:clamp(16px,1.25vw,18.5px);line-height:1.62;color:var(--g-ink)}
 .gr mark{color:inherit;background:linear-gradient(transparent 58%,oklch(0.88 0.09 142 / .75) 58%,oklch(0.88 0.09 142 / .75) 92%,transparent 92%);padding:0 1px}
 .gr-f{display:flex;align-items:center;gap:14px;margin-top:18px}
 .gr-av{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:22px;line-height:1}
@@ -383,6 +395,7 @@ nav::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 68%,tr
 .gr .stars{color:oklch(0.8 0.15 80);gap:4px}.gr .stars svg{width:17px;height:17px}
 .gr-g{margin-left:10px}.gr-g svg{width:22px;height:22px;display:block}
 .std .grid>*,.std-list,.std-item{min-width:0}
+.qa .gproof{margin:20px 0 30px}.faq .grid>*,.qas,.qa{min-width:0}
 @media (max-width:560px){.gr{padding:20px 20px 18px;border-radius:18px}.gr-f{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:12px;row-gap:4px;align-items:center}.gr-av{grid-row:1/3}.gr-who{grid-column:2}.gr .stars{grid-column:2;grid-row:2;gap:3px}.gr .stars svg{width:15px;height:15px}.gr-g{grid-column:3;grid-row:1/3;margin:0}}
 
 /* ---------- process + offer ---------- */
@@ -434,6 +447,8 @@ form.quote .btn{justify-self:start;border:0;cursor:pointer;margin-top:6px;font-f
 .f-col svg{width:16px;height:16px;flex:none;color:var(--accent)}
 .f-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(56px,9vh,100px);padding-top:22px;border-top:1px solid var(--hair);font-size:13px;color:var(--dim)}
 .f-bot a:hover{color:var(--accent)}
+.credit b{font-weight:500;color:var(--muted);position:relative;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.credit b::after{content:"";position:absolute;left:50%;bottom:-1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
 .footfx .dot.big{width:6px;height:6px}
 
 /* ---------- mobile bar ---------- */
@@ -445,10 +460,11 @@ form.quote .btn{justify-self:start;border:0;cursor:pointer;margin-top:6px;font-f
   .hero-row{grid-template-columns:1fr}.hero-cta{align-items:flex-start}.hero-btns{justify-content:flex-start}
   .signs{grid-template-columns:1fr}.reilly .grid,.std .grid,.faq .grid,.offer{grid-template-columns:1fr}
   .std .side,.faq .side{position:relative;top:0}
-  .svc-head{grid-template-columns:1fr}.svc-head .lede{justify-self:start}
+  .svc-head{grid-template-columns:1fr}.svc-head .lede{justify-self:start}.work-head{grid-template-columns:1fr}.work-head .lede{justify-self:start}
   .f-top{grid-template-columns:1fr 1fr}.f-top>div:first-child{grid-column:1/-1}
 }
 @media (max-width:720px){
+  .wk{height:300px}.wk.wide{aspect-ratio:5/4}
   :root{--navh:64px}
   body{font-size:16px}
   nav .btn span{display:none}nav .btn{width:46px;padding:0;justify-content:center}
@@ -547,6 +563,14 @@ ${sprite()}${logoSym}
 </div></section>
 <div class="svc-prev" id="svcPrev" aria-hidden="true"><img alt=""></div>
 
+<section class="sec work" id="work">
+  <div class="wrap work-head">
+    <div><span class="k" data-reveal>${c.work.k}</span><h2 class="h2" data-split>${c.work.h}</h2></div>
+    <p class="lede" data-reveal>${c.work.p}</p>
+  </div>
+  <div class="rv-row wk-row" data-dir="-1" data-speed="30"><div class="rv-track">${[0, 1].map((d) => c.work.items.map((w) => `<figure class="wk${w.w ? ' wide' : ''}"${d ? ' aria-hidden="true"' : ''}><img src="assets/${w.img}.webp" alt="${d ? '' : esc(w.alt)}" loading="lazy" decoding="async" draggable="false"><figcaption><small>${w.t}</small><span>${w.h}</span></figcaption></figure>`).join('')).join('')}</div></div>
+</section>
+
 <section class="sec reilly" id="reilly"><div class="wrap grid">
   <div class="photos">
     <figure class="ph ph-main" data-clip data-par="-0.05"><img src="assets/reilly-van.webp" alt="Reilly Maddock holding his baby beside the green RMaddock Electric van" loading="lazy"><figcaption>${c.reilly.cap1}</figcaption></figure>
@@ -596,7 +620,7 @@ ${sprite()}${logoSym}
     <div data-reveal>${callBtn()}</div>
   </div>
   <div class="qas">
-    ${c.faq.map((f, i) => `<div class="qa${i === 0 ? ' open' : ''}" data-reveal><button aria-expanded="${i === 0}" aria-controls="qa${i}"><span>${f.q}</span>${I.plus}</button><div class="ans" id="qa${i}"><div><p>${f.a}</p>${proofBox(f.proofs)}</div></div></div>`).join('\n    ')}
+    ${c.faq.map((f, i) => `<div class="qa${i === 0 ? ' open' : ''}" data-reveal><button aria-expanded="${i === 0}" aria-controls="qa${i}"><span>${f.q}</span>${I.plus}</button><div class="ans" id="qa${i}"><div><p>${f.a}</p>${gProof(f.proofs)}</div></div></div>`).join('\n    ')}
   </div>
 </div></section>
 
@@ -660,7 +684,7 @@ ${sprite()}${logoSym}
       <div class="f-col"><h4>Hours</h4><span>${I.clock}${B.hours}</span><span>${I.bolt}${B.emergency}</span></div>
       <div class="f-col"><h4>Follow</h4><a href="${B.instagram}" target="_blank" rel="noopener">${I.ig}Instagram</a><a href="${B.facebook}" target="_blank" rel="noopener">${I.fb}Facebook</a><a href="${B.googleUrl}" target="_blank" rel="noopener">${I.star}Google reviews</a></div>
     </div>
-    <div class="f-bot"><span>© ${new Date().getFullYear()} ${B.name}. Locally owned and operated in ${B.city}, Manitoba.</span><a href="#top">Back to top ↑</a></div>
+    <div class="f-bot"><span>© ${new Date().getFullYear()} ${B.name}. Locally owned and operated in ${B.city}, Manitoba.</span><span class="credit">Designed by <b>${c.foot.credit}</b></span><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
 
@@ -832,6 +856,10 @@ ${sprite()}${logoSym}
     row.addEventListener('mouseleave',()=>{hover=false;if(!drag&&!glide)setRate();});
     row.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();}},true);
   });
+
+  /* ---------- recent work: load the photos just before the strip scrolls in, so cards never pop in mid-slide ---------- */
+  const wkRow=$('.wk-row');
+  if(wkRow){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){$$('img',wkRow).forEach(i=>i.loading='eager');io.disconnect();}},{rootMargin:'900px 0px'});io.observe(wkRow);}
 
   /* ---------- map: styled + still until the visitor chooses to explore ---------- */
   const mapCard=$('#mapCard');

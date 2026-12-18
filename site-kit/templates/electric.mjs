@@ -241,14 +241,24 @@ blockquote.mission cite{display:block;margin-top:14px;font-style:normal;font-siz
 .std-list{position:relative;padding-left:46px}
 .std-line{position:absolute;left:9px;top:12px;bottom:12px;width:1px;background:var(--hair)}
 .std-line i{position:absolute;inset:0;background:var(--accent);transform-origin:top;transform:scaleY(0);box-shadow:0 0 14px var(--accent)}
-.std-item{position:relative;padding:0 0 clamp(48px,7vh,80px)}
+.std-item{position:relative;padding:0 0 clamp(30px,4.5vh,46px)}
 .std-item:last-child{padding-bottom:0}
 .std-item .node{position:absolute;left:-46px;top:6px;width:19px;height:19px;border-radius:50%;border:1px solid var(--hair2);background:var(--bg);display:grid;place-items:center;transition:border-color .5s,box-shadow .5s}
 .std-item .node::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--hair2);transition:background .5s,box-shadow .5s}
 .std-item.on .node{border-color:var(--accent);box-shadow:0 0 18px -2px var(--glow)}
 .std-item.on .node::after{background:var(--accent);box-shadow:0 0 10px var(--accent)}
 .std-item .n{font-size:12px;font-weight:600;font-stretch:125%;letter-spacing:.2em;color:var(--dim)}
-.std-item h3{font-family:var(--disp);font-stretch:108%;font-weight:600;font-size:clamp(26px,2.7vw,38px);line-height:1.06;letter-spacing:-.025em;margin:10px 0 12px}
+.std-item h3{font-family:var(--disp);font-stretch:108%;font-weight:600;font-size:clamp(26px,2.7vw,38px);line-height:1.06;letter-spacing:-.025em;margin:10px 0 0}
+.std-q{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;width:100%;transition:color .3s}
+.std-q:hover{color:var(--accent)}
+.std-q:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.std-q svg{width:26px;height:26px;flex:none;margin-top:.12em;color:var(--accent);transition:transform .5s var(--ease)}
+.std-item.open .std-q svg{transform:rotate(45deg)}
+.std-ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.std-item.open .std-ans{grid-template-rows:1fr}
+.std-ans>div{overflow:hidden}
+.std-ans>div>p{padding-top:14px}
+.std-ans .gproof{padding-bottom:30px}
 .std-item p{color:var(--muted);margin:0;max-width:48ch}
 .proof{margin:22px 0 0;padding:4px 22px;border-radius:16px;background:color-mix(in srgb,var(--bg2) 85%,transparent);border:1px solid var(--hair);display:flex;flex-direction:column}
 .pq{margin:0;padding:18px 0;display:flex;flex-direction:column;gap:12px}
@@ -599,7 +609,7 @@ ${sprite()}${logoSym}
   </div>
   <div class="std-list" id="stdList">
     <div class="std-line"><i id="stdFill"></i></div>
-    ${c.standard.items.map((s, i) => `<div class="std-item" data-reveal><span class="node"></span><span class="n">${pad(i + 1)}</span><h3>${s.h}</h3><p>${s.p}</p>${gProof(s.proofs)}</div>`).join('\n    ')}
+    ${c.standard.items.map((s, i) => `<div class="std-item${i === 0 ? ' open' : ''}" data-reveal><span class="node"></span><span class="n">${pad(i + 1)}</span><h3><button class="std-q" aria-expanded="${i === 0}" aria-controls="std${i}"><span>${s.h}</span>${I.plus}</button></h3><div class="std-ans" id="std${i}"><div><p>${s.p}</p>${gProof(s.proofs)}</div></div></div>`).join('\n    ')}
   </div>
 </div></section>
 
@@ -871,6 +881,7 @@ ${sprite()}${logoSym}
   else if(hue){let tk=0;const upd=()=>{tk=0;const h=document.documentElement.scrollHeight-innerHeight;hue.style.setProperty('--p',(h>0?scrollY/h:0).toFixed(4));};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd);},{passive:true});upd();}
 
   /* ---------- FAQ accordion ---------- */
+  $$('.std-q').forEach(b=>b.addEventListener('click',()=>{const it=b.closest('.std-item'),open=!it.classList.contains('open');it.classList.toggle('open',open);b.setAttribute('aria-expanded',open);}));
   $$('.qa button').forEach(b=>b.addEventListener('click',()=>{const qa=b.closest('.qa'),open=!qa.classList.contains('open');qa.classList.toggle('open',open);b.setAttribute('aria-expanded',open);}));
 
   /* ---------- quote form (opens the visitor's email app, addressed to RME) ---------- */

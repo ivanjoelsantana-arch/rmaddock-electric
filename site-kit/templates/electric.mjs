@@ -447,8 +447,8 @@ form.quote .btn{justify-self:start;border:0;cursor:pointer;margin-top:6px;font-f
 .f-col svg{width:16px;height:16px;flex:none;color:var(--accent)}
 .f-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(56px,9vh,100px);padding-top:22px;border-top:1px solid var(--hair);font-size:13px;color:var(--dim)}
 .f-bot a:hover{color:var(--accent)}
-.credit b{font-weight:500;color:var(--muted);position:relative;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
-.credit b::after{content:"";position:absolute;left:50%;bottom:-1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.credit a{font-weight:500;color:var(--muted);position:relative;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.credit a::after{content:"";position:absolute;left:50%;bottom:-1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
 .footfx .dot.big{width:6px;height:6px}
 
 /* ---------- mobile bar ---------- */
@@ -684,7 +684,7 @@ ${sprite()}${logoSym}
       <div class="f-col"><h4>Hours</h4><span>${I.clock}${B.hours}</span><span>${I.bolt}${B.emergency}</span></div>
       <div class="f-col"><h4>Follow</h4><a href="${B.instagram}" target="_blank" rel="noopener">${I.ig}Instagram</a><a href="${B.facebook}" target="_blank" rel="noopener">${I.fb}Facebook</a><a href="${B.googleUrl}" target="_blank" rel="noopener">${I.star}Google reviews</a></div>
     </div>
-    <div class="f-bot"><span>© ${new Date().getFullYear()} ${B.name}. Locally owned and operated in ${B.city}, Manitoba.</span><span class="credit">Designed by <b>${c.foot.credit}</b></span><a href="#top">Back to top ↑</a></div>
+    <div class="f-bot"><span>© ${new Date().getFullYear()} ${B.name}. Locally owned and operated in ${B.city}, Manitoba.</span><span class="credit">Designed by <a href="${c.foot.creditUrl}" target="_blank" rel="noopener">${c.foot.credit}</a></span><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
 

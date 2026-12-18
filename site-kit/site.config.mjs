@@ -218,5 +218,5 @@ export default {
     winter: 'Prairie winter tip: if your breakers trip when the block heater and a space heater run together, don’t wait for the coldest night of the year to find out why.',
   },
 
-  foot: { credit: 'Valley Digital Co.', line: 'Powering the Pembina Valley, <em>one job done right</em> at a time.' },
+  foot: { credit: 'Valley Digital Co.', creditUrl: 'https://www.valleydigital.co/', line: 'Powering the Pembina Valley, <em>one job done right</em> at a time.' },
 };

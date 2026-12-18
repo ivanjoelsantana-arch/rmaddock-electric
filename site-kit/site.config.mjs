@@ -22,7 +22,7 @@ export default {
     city: 'Morden', region: 'MB', postal: 'R6M 0B6',
     hours: 'Mon to Fri, 8 a.m. to 5 p.m.',
     emergency: 'Emergency on-call service available',
-    rating: '5.0', reviews: 66,
+    rating: '5.0', reviews: 69,
     googleUrl: 'https://maps.google.com/?cid=8738800106101152843',
     instagram: 'https://www.instagram.com/rmaddockelectric/',
     facebook: 'https://www.facebook.com/people/RMaddock-Electric/61550959035387/',
@@ -41,13 +41,13 @@ export default {
 
   // ---- SEO ----
   title: 'Electrician in Morden & Winkler, MB | RMaddock Electric',
-  description: 'Rated 5.0 by 66 neighbours on Google. RMaddock Electric answers, shows up on time, quotes before starting and cleans up after. Panel upgrades, EV chargers, heat pumps, renos and emergency calls across Southern Manitoba.',
+  description: 'Rated 5.0 by 69 neighbours on Google. RMaddock Electric answers, shows up on time, quotes before starting and cleans up after. Panel upgrades, EV chargers, heat pumps, renos and emergency calls across Southern Manitoba.',
 
   // ---- HERO ----
   hero: {
     eye: 'Morden · Winkler · Southern Manitoba',
     h1: 'The electrician who <em>actually</em> shows up.',
-    sub: 'Answers when you call. Arrives when he says. Explains it in plain English, quotes it before he starts, and leaves your place cleaner than he found it. <b>Just ask the 66 neighbours who rated RMaddock Electric 5.0 on Google.</b>',
+    sub: 'Answers when you call. Arrives when he says. Explains it so it makes sense, quotes it before he starts, and leaves your place cleaner than he found it. <b>Just ask the 69 neighbours who rated RMaddock Electric 5.0 on Google.</b>',
     cta: 'Get my free quote',
     capK: 'Our work, after dark',
     capH: 'When the sun goes down, <em>our work shines.</em>',
@@ -110,7 +110,7 @@ export default {
     items: [
       { h: 'Will you actually call me back, or am I going to have to chase you?', p: 'You won’t have to chase anyone. No phone tag and no week-long wait for a callback. When it’s urgent, we move.', proofs: [{ q: 'I called Reilly and he and his apprentice responded within 20 minutes.', by: 'Kerry P.' }, { q: 'Squeezed me into their schedule within a day. Showed up and found the problem right away! Fast, friendly and efficient. Great work!', by: 'Kyle B.' }] },
       { h: 'Are you actually going to show up, or did I take the morning off for nothing?', p: 'We’ll be there. You booked the morning off, and we respect that. On time, or you hear from us before you have to wonder.', proofs: [{ q: 'The contractor actually came when they said they would, did the work in 1 day and they were wonderful.', by: 'Coral P.' }, { q: 'Showed up as scheduled and got the work done quickly. Great communication as well.', by: 'Brad S.' }] },
-      { h: 'Will you explain what’s wrong, or just bury me in jargon?', p: 'We’ll explain it. No jargon and no talking down. We show you what we found, explain your options in plain English, and you make the call.', proofs: [{ q: 'You were very prompt and I liked that you talked to me about the issues in my house and how you were going to fix them.', by: 'Kathy H.' }, { q: 'He explains things very thoroughly and any questions I had or changes were answered and dealt with extremely promptly.', by: 'Emil H.' }] },
+      { h: 'Will you explain what’s wrong, or just bury me in jargon?', p: 'We’ll explain it. No jargon and no talking down. We show you what we found, walk you through your options in a straightforward way, and you make the call.', proofs: [{ q: 'You were very prompt and I liked that you talked to me about the issues in my house and how you were going to fix them.', by: 'Kathy H.' }, { q: 'He explains things very thoroughly and any questions I had or changes were answered and dealt with extremely promptly.', by: 'Emil H.' }] },
       { h: 'Are you going to throw out a crazy-high quote and see if it sticks?', p: 'No games. You see a fair number before the work starts, and the price we agree on is the price you pay.', proofs: [{ q: 'It was a pleasure dealing with you Reilly. You arrived when you said you would, fixed the problem and the price was right.', by: 'Donna A.' }, { q: 'Clear concise communication, on time quick service, great work, best interest of customer, very knowledgeable, great estimate & billing communication methods.', by: 'Mel H.' }] },
       { h: 'Am I going to be cleaning up dust and wire scraps after you leave?', p: 'No. Floors protected, every scrap picked up, dust vacuumed. You should barely know we were there.', proofs: [{ q: 'Maddock is knowledgeable on his profession, work was completed in a timely manner leaving the premises clean with next to no evidence that he had been there.', by: 'Lloyd B.' }, { q: 'Very professional and helpful. Knowledgeable and friendly always cleans up after himself!', by: 'Melissa R.' }] },
       { h: 'It’s only a small job. Will you even bother quoting it?', p: 'Yes. Plenty of electricians won’t bother with a two-outlet job. We will, and we’ll answer every question you’ve got along the way.', proofs: [{ q: 'Helped me out with two outdoor receptacles. Was in and out in less than 10 minutes. Would definitely call again and recommend.', by: 'Darryl C.' }, { q: 'Reilly was a great contractor to work with - always willing to give advice and work around our busy schedule. Definitely dependable and trustworthy!', by: 'Leah C.' }] },
@@ -126,7 +126,7 @@ export default {
       { n: 'EV charger installation', p: 'Level 2 home charging, sized to your panel and wired safely, so you wake up to a full battery.', tag: 'Home charging', img: 'ev-charger' },
       { n: 'Heat pumps, A/C & heaters', p: 'Clean, code-ready wiring for heat pumps, air conditioners and garage heaters. We’ll flag rebates where they apply.', tag: 'Comfort & savings', img: 'heat-pump' },
       { n: 'Generator hookups & surge protection', p: 'Keep the lights on through a prairie storm, and protect your electronics from the next surge.', tag: 'Storm-ready' },
-      { n: 'Renovations & new builds', p: 'Kitchens, basements, islands and brand-new homes. Planned with you, roughed in right, finished clean.', tag: 'Reno to rebuild', img: 'reno' },
+      { n: 'Renovations & new builds', p: 'Kitchens, basements, islands and brand-new homes. Planned with you, roughed in right, finished clean.', tag: 'Reno to rebuild' },
       { n: 'Lighting, inside & out', p: 'Pot lights, fixtures, ceiling fans, yard and feature lighting. Yes, even a town sign.', tag: 'Lighting', img: 'hero-sign-sm' },
       { n: 'Troubleshooting & repairs', p: 'Tripping breakers, dead outlets, half the house out. We find the real problem instead of guessing.', tag: 'Fast diagnosis' },
       { n: 'Commercial & rental properties', p: 'Offices, shops, restaurants and multi-unit buildings, scheduled around your business and your tenants.', tag: 'Business', img: 'van-morden-sm' },
@@ -134,7 +134,7 @@ export default {
   },
 
   // ---- REVIEWS (real Google reviews, verbatim excerpts) ----
-  reviewsHead: { k: 'Don’t take our word for it', h: 'Rated <em>5.0</em> by 66 neighbours on Google.' },
+  reviewsHead: { k: 'Don’t take our word for it', h: 'Rated <em>5.0</em> by 69 neighbours on Google.' },
   reviews: [
     { by: 'Kerry P.', t: 'Emergency call', q: 'I am on dialysis and while I was doing a treatment, the breaker attached to my equipment tripped. I called Reilly and he and his apprentice responded within 20 minutes.' },
     { by: 'Coral P.', t: 'Pure Joy Naturals, Morden', q: 'The contractor actually came when they said they would, did the work in 1 day and they were wonderful. Pricing was definitely fair and was money well spent.' },
@@ -165,7 +165,7 @@ export default {
   // ---- OBJECTIONS (FAQ), each answered with proof ----
   faqHead: { k: 'Still deciding?', h: 'The questions people ask <em>before</em> they call.' },
   faq: [
-    { q: 'Do I really need a 200 amp panel, or are you just trying to upsell me?', a: 'If your panel is fine, we’ll tell you it’s fine. If it isn’t, we’ll show you why in plain English, give you options, and let you decide. Buying a house? We’ll give you an honest read before you sign.', proofs: [{ q: 'He gave a very fair evaluation of the overall electrical state of the property.', by: 'Michelle F.' }, { q: 'Punctual, communicates well and discusses any issues he finds to solve them with you before he works on the issue.', by: 'Legion Houses 1&2' }] },
+    { q: 'Do I really need a 200 amp panel, or are you just trying to upsell me?', a: 'If your panel is fine, we’ll tell you it’s fine. If it isn’t, we’ll show you why in a straightforward way, give you options, and let you decide. Buying a house? We’ll give you an honest read before you sign.', proofs: [{ q: 'He gave a very fair evaluation of the overall electrical state of the property.', by: 'Michelle F.' }, { q: 'Punctual, communicates well and discusses any issues he finds to solve them with you before he works on the issue.', by: 'Legion Houses 1&2' }] },
     { q: 'The power’s out on a Sunday night. Is anyone even going to pick up?', a: 'Yes. Emergency on-call service is available. Half the house dark on a Sunday, a breaker tripping on medical equipment, a shop about to freeze in a storm: we’ve answered all three.', proofs: [{ q: 'The power went off in half of my home on a Sunday afternoon and he came out to take a look at it.', by: 'Ken D.' }, { q: 'Reilly and hydro had us up and going within an hour and half.', by: 'Judy R.' }] },
     { q: 'How do I know you’re not just some Joe Blow? Are you licensed, insured, and will you pull the permit?', a: 'Fair question. RMaddock Electric is a licensed, insured electrical contractor with 20 years in the trade, and we look after the permit and inspection whenever your job needs one. You never have to wonder if it was done to code.', proofs: [{ q: 'I would trust him over and over again for anything electrical. His communication is 10/10. His knowledge is 10/10.', by: 'S. M.' }, { q: 'Reilly demonstrated a high level of professionalism, technical expertise, and attention to detail. The work was completed efficiently and to a high standard.', by: 'Parviz S.' }] },
     { q: 'Are there any rebates I can get to bring the cost down?', a: 'Where incentives exist, for things like heat pumps and efficiency upgrades, we’ll point them out up front so more of your money stays in your pocket.', proofs: [{ q: 'Quality work at a great price. Highlighting available incentives and rebates to maximize value.', by: 'Carey W.' }] },

@@ -534,7 +534,7 @@ ${sprite()}${logoSym}
 <section class="sec services" id="services"><div class="wrap">
   <div class="svc-head">
     <div><span class="k" data-reveal>${c.services.k}</span><h2 class="h2" data-split>${c.services.h}</h2></div>
-    <p class="lede" data-reveal>Not sure what you need? You don’t have to be. Describe what’s happening and we’ll figure out the rest, in plain English.</p>
+    <p class="lede" data-reveal>Not sure what you need? You don’t have to be. Describe what’s happening and we’ll figure out the rest, then explain it so it makes sense.</p>
   </div>
   <div class="svc-list" id="svcList">
     ${c.services.items.map((s, i) => `<div class="svc" data-reveal${s.img ? ` data-img="assets/${s.img}.webp"` : ''}><span class="i">${pad(i + 1)}</span><h3>${s.n}</h3><p>${s.p}</p><span class="tag">${s.tag}</span></div>`).join('\n    ')}
@@ -681,7 +681,7 @@ ${sprite()}${logoSym}
   const ease=t=>1-Math.pow(1-t,3);
   const lenis=window.__lenis;
 
-  /* ---------- loader: current traces the mark, meter climbs to 240V, power on ---------- */
+  /* ---------- loader: current traces the mark, meter climbs to 347V, power on ---------- */
   const loader=$('#loader');
   // scroll is held still while the loader runs by cancelling input, never by toggling overflow (iOS can leave pinned elements broken after that)
   const keys=new Set(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Spacebar']);
@@ -703,7 +703,7 @@ ${sprite()}${logoSym}
       const t=now-t0,p=clamp(t/DRAW),e=ease(p);
       paths.forEach((path,i)=>path.style.strokeDashoffset=lens[i]*(1-e));
       if(p<1){const pt=g.getPointAtLength(gl*e);spark.setAttribute('cx',pt.x);spark.setAttribute('cy',pt.y);}
-      const m=ease(clamp(t/(DRAW+250)));num.textContent=String(Math.round(240*m)).padStart(3,'0');bar.style.transform='scaleX('+m+')';
+      const m=ease(clamp(t/(DRAW+250)));num.textContent=String(Math.round(347*m)).padStart(3,'0');bar.style.transform='scaleX('+m+')';
       if(!filled&&p>=1){filled=true;svg.classList.add('filled');core.classList.add('flick');lab.textContent='Power on';}
       if(!exiting&&filled&&((t>MIN&&loaded)||t>MAX)){exiting=true;loader.classList.add('exit');setTimeout(ready,260);setTimeout(()=>loader.remove(),1300);return;}
       requestAnimationFrame(tick);

@@ -4,6 +4,9 @@
   "installCommand": "echo 'static site, nothing to install'",
   "buildCommand": "echo 'prebuilt static site in site-kit/dist/rmaddock'",
   "outputDirectory": "site-kit/dist/rmaddock",
+  "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.rmaddockelectric.ca" }], "destination": "https://rmaddockelectric.ca/$1", "permanent": true }
+  ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
   ]

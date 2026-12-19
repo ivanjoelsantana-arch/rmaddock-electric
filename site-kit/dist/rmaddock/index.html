@@ -869,6 +869,9 @@ form.quote .btn:disabled{opacity:.7;cursor:progress}
     if(f.get('_honey'))return;
     const btn=$('button[type=submit]',form),lbl=$('span',btn),town=(f.get('town')||'').trim(),when=f.get('when')||'',msg=(f.get('msg')||'').trim();
     btn.disabled=true;lbl.textContent='Sending…';ok.classList.remove('on');
+    const note=t=>{ok.classList.remove('err');ok.innerHTML=t;ok.classList.add('on');};
+    const slow1=setTimeout(()=>note('Still sending, this can take a few seconds. Please keep this page open.'),6000);
+    const slow2=setTimeout(()=>note('Still sending. Please keep this page open. In a hurry? Call or text Reilly at '+callLink+'.'),25000);
     try{
       const r=await fetch('https://formsubmit.co/ajax/rmaddockelectric@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({_subject:'New quote request: '+name+(town?' ('+town+')':'')+' · '+when,_template:'table',_captcha:'false',_url:location.href,
@@ -883,7 +886,7 @@ form.quote .btn:disabled{opacity:.7;cursor:progress}
       ok.classList.add('err');
       ok.innerHTML='Sorry, that didn’t go through. Please call or text Reilly at '+callLink+', or email <a href="mailto:rmaddockelectric@gmail.com">rmaddockelectric@gmail.com</a>.';
     }
-    ok.classList.add('on');btn.disabled=false;lbl.textContent='Send my request';});
+    clearTimeout(slow1);clearTimeout(slow2);ok.classList.add('on');btn.disabled=false;lbl.textContent='Send my request';});
 
   /* ---------- pause footer FX while it is off-screen ---------- */
   const sfoot=$('.site-foot');if(sfoot){sfoot.classList.add('fx-off');new IntersectionObserver(es=>sfoot.classList.toggle('fx-off',!es[0].isIntersecting),{rootMargin:'200px 0px'}).observe(sfoot);}

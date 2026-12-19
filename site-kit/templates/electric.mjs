@@ -1,7 +1,7 @@
 // electric.mjs: long-form, conversion-first template for trades businesses on the CCC engine.
 // Uses engine/premium2.(css|js) untouched (Lenis, reveals, split lines, cursor, grain, footer aurora + dots)
 // and layers: power-on loader, clip-expand hero, scroll-lit copy, circuit-line promises,
-// cursor-preview services, draggable review marquee, proof-backed FAQ, mailto quote form.
+// cursor-preview services, draggable review marquee, proof-backed FAQ, quote form that emails RME in the background (FormSubmit).
 import { readFileSync } from 'node:fs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -444,6 +444,10 @@ form.quote .btn{justify-self:start;border:0;cursor:pointer;margin-top:6px;font-f
 .f-note{grid-column:1/-1;font-size:13px;color:var(--dim);margin:2px 0 0}
 .f-ok{grid-column:1/-1;display:none;padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);color:var(--ink);font-size:14.5px}
 .f-ok.on{display:block}
+.f-ok a{color:var(--accent);white-space:nowrap}
+.f-ok.err{border-color:color-mix(in srgb,oklch(0.7 0.16 45) 55%,transparent)}
+form.quote .btn:disabled{opacity:.7;cursor:progress}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 
 /* ---------- footer ---------- */
 .site-foot{border-top:1px solid var(--hair);padding:var(--sp) 0 34px;min-height:560px;background:color-mix(in srgb,var(--bg) 94%,transparent)}
@@ -661,6 +665,7 @@ ${sprite()}${logoSym}
         <input type="radio" name="when" id="u2" value="This week" checked><label for="u2">This week</label>
         <input type="radio" name="when" id="u3" value="Planning ahead"><label for="u3">Planning ahead</label>
       </div></fieldset>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-call" type="submit" data-magnetic>${I.bolt}<span>Send my request</span></button>
       <p class="f-note">Free, no-obligation quote. Your details go straight to Reilly, never to a list.</p>
       <div class="f-ok" id="fOk" role="status"></div>
@@ -884,15 +889,31 @@ ${sprite()}${logoSym}
   $$('.std-q').forEach(b=>b.addEventListener('click',()=>{const it=b.closest('.std-item'),open=!it.classList.contains('open');it.classList.toggle('open',open);b.setAttribute('aria-expanded',open);}));
   $$('.qa button').forEach(b=>b.addEventListener('click',()=>{const qa=b.closest('.qa'),open=!qa.classList.contains('open');qa.classList.toggle('open',open);b.setAttribute('aria-expanded',open);}));
 
-  /* ---------- quote form (opens the visitor's email app, addressed to RME) ---------- */
+  /* ---------- quote form: sends in the background straight to RME's inbox (FormSubmit), no email app ---------- */
   const form=$('#quoteForm'),ok=$('#fOk');
-  if(form)form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form);
+  const callLink='<a href="tel:${B.tel}">${B.phone}</a>';
+  if(form)form.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(form);
     const name=(f.get('name')||'').trim(),phone=(f.get('phone')||'').trim();
+    ok.classList.remove('err');
     if(!name||!phone){ok.textContent='Please add your name and a phone number so Reilly can reach you.';ok.classList.add('on');(name?$('#f-phone'):$('#f-name')).focus();return;}
-    const subj='Quote request: '+name+(f.get('town')?' ('+f.get('town')+')':'')+' · '+f.get('when');
-    const body='Name: '+name+'\\nPhone: '+phone+'\\nTown: '+(f.get('town')||'')+'\\nHow soon: '+f.get('when')+'\\n\\nWhat is going on:\\n'+(f.get('msg')||'');
-    location.href='mailto:${B.email}?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-    ok.innerHTML='Your email app should open with your request ready to send. Prefer to talk? Call or text <a href="tel:${B.tel}" style="color:var(--accent)">${B.phone}</a>.';ok.classList.add('on');});
+    if(f.get('_honey'))return;
+    const btn=$('button[type=submit]',form),lbl=$('span',btn),town=(f.get('town')||'').trim(),when=f.get('when')||'',msg=(f.get('msg')||'').trim();
+    btn.disabled=true;lbl.textContent='Sending…';ok.classList.remove('on');
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/${B.email}',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({_subject:'New quote request: '+name+(town?' ('+town+')':'')+' · '+when,_template:'table',_captcha:'false',_url:location.href,
+          'Name':name,'Phone':phone,'Town':town||'Not given','How soon':when,'What is going on':msg||'Not given'})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||String(d.success)!=='true')throw new Error(d.message||('HTTP '+r.status));
+      form.reset();
+      const first=D.createElement('b');first.textContent=name.split(' ')[0];
+      ok.innerHTML='Thanks, <span></span>. Your request is on its way to Reilly, and he’ll get back to you soon. Can’t wait? Call or text '+callLink+'.';
+      ok.querySelector('span').replaceWith(first);
+    }catch(err){
+      ok.classList.add('err');
+      ok.innerHTML='Sorry, that didn’t go through. Please call or text Reilly at '+callLink+', or email <a href="mailto:${B.email}">${B.email}</a>.';
+    }
+    ok.classList.add('on');btn.disabled=false;lbl.textContent='Send my request';});
 
   /* ---------- pause footer FX while it is off-screen ---------- */
   const sfoot=$('.site-foot');if(sfoot){sfoot.classList.add('fx-off');new IntersectionObserver(es=>sfoot.classList.toggle('fx-off',!es[0].isIntersecting),{rootMargin:'200px 0px'}).observe(sfoot);}

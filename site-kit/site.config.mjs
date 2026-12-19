@@ -27,6 +27,7 @@ export default {
     instagram: 'https://www.instagram.com/rmaddockelectric/',
     facebook: 'https://www.facebook.com/people/RMaddock-Electric/61550959035387/',
     url: 'https://rmaddockelectric.ca/',
+    formKey: '784d9a57-32de-45ea-93cd-6bd48c49ad89', // Web3Forms access key (public by design), sends to Reilly's inbox
   },
 
   // ---- design (OKLCH; never #000/#fff; one committed accent = brand green, lit) ----

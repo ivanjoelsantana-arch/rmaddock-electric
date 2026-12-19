@@ -635,7 +635,7 @@ form.quote .btn:disabled{opacity:.7;cursor:progress}
         <input type="radio" name="when" id="u2" value="This week" checked><label for="u2">This week</label>
         <input type="radio" name="when" id="u3" value="Planning ahead"><label for="u3">Planning ahead</label>
       </div></fieldset>
-      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-call" type="submit" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2 4.8 13.4h6l-1.2 8.6 8.6-11.6h-6.2z" fill="currentColor"/></svg><span>Send my request</span></button>
       <p class="f-note">Free, no-obligation quote. Your details go straight to Reilly, never to a list.</p>
       <div class="f-ok" id="fOk" role="status"></div>
@@ -859,25 +859,25 @@ form.quote .btn:disabled{opacity:.7;cursor:progress}
   $$('.std-q').forEach(b=>b.addEventListener('click',()=>{const it=b.closest('.std-item'),open=!it.classList.contains('open');it.classList.toggle('open',open);b.setAttribute('aria-expanded',open);}));
   $$('.qa button').forEach(b=>b.addEventListener('click',()=>{const qa=b.closest('.qa'),open=!qa.classList.contains('open');qa.classList.toggle('open',open);b.setAttribute('aria-expanded',open);}));
 
-  /* ---------- quote form: sends in the background straight to RME's inbox (FormSubmit), no email app ---------- */
+  /* ---------- quote form: sends in the background straight to RME's inbox (Web3Forms), no email app ---------- */
   const form=$('#quoteForm'),ok=$('#fOk');
   const callLink='<a href="tel:+12043627285">204-362-7285</a>';
   if(form)form.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(form);
     const name=(f.get('name')||'').trim(),phone=(f.get('phone')||'').trim();
     ok.classList.remove('err');
     if(!name||!phone){ok.textContent='Please add your name and a phone number so Reilly can reach you.';ok.classList.add('on');(name?$('#f-phone'):$('#f-name')).focus();return;}
-    if(f.get('_honey'))return;
+    if(f.get('botcheck'))return;
     const btn=$('button[type=submit]',form),lbl=$('span',btn),town=(f.get('town')||'').trim(),when=f.get('when')||'',msg=(f.get('msg')||'').trim();
     btn.disabled=true;lbl.textContent='Sending…';ok.classList.remove('on');
     const note=t=>{ok.classList.remove('err');ok.innerHTML=t;ok.classList.add('on');};
     const slow1=setTimeout(()=>note('Still sending, this can take a few seconds. Please keep this page open.'),6000);
     const slow2=setTimeout(()=>note('Still sending. Please keep this page open. In a hurry? Call or text Reilly at '+callLink+'.'),25000);
     try{
-      const r=await fetch('https://formsubmit.co/ajax/rmaddockelectric@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({_subject:'New quote request: '+name+(town?' ('+town+')':'')+' · '+when,_template:'table',_captcha:'false',_url:location.href,
-          'Name':name,'Phone':phone,'Town':town||'Not given','How soon':when,'What is going on':msg||'Not given'})});
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:'784d9a57-32de-45ea-93cd-6bd48c49ad89',subject:'New quote request: '+name+(town?' ('+town+')':'')+' · '+when,from_name:'RMaddock Electric website',
+          'Name':name,'Phone':phone,'Town':town||'Not given','How soon':when,'What is going on':msg||'Not given','Sent from':location.href})});
       const d=await r.json().catch(()=>({}));
-      if(!r.ok||String(d.success)!=='true')throw new Error(d.message||('HTTP '+r.status));
+      if(!r.ok||d.success!==true)throw new Error(d.message||('HTTP '+r.status));
       form.reset();
       const first=D.createElement('b');first.textContent=name.split(' ')[0];
       ok.innerHTML='Thanks, <span></span>. Your request is on its way to Reilly, and he’ll get back to you soon. Can’t wait? Call or text '+callLink+'.';

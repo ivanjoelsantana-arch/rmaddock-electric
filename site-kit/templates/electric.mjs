@@ -366,7 +366,7 @@ nav::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 68%,tr
 @media (hover:none),(pointer:coarse){
   .grain{display:none}
   .hero-media img{transform:none}
-  [data-clip]{clip-path:none;opacity:0;transform:translate3d(0,56px,0);transition:opacity 1s var(--ease),transform 1.3s var(--ease)}
+  [data-clip]{clip-path:none;opacity:0;transform:translate(0,56px);transition:opacity 1s var(--ease),transform 1.3s var(--ease)}
   [data-clip].in{opacity:1;transform:none;clip-path:none}
   .ph-sub[data-clip]{transition-delay:.12s}
   body::before,.hue i{animation:none}
@@ -375,6 +375,18 @@ nav::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 68%,tr
   .mbar{background:color-mix(in srgb,var(--bg) 95%,transparent)!important}
   .map-panel{background:color-mix(in srgb,var(--bg) 94%,transparent)}
   .ph figcaption{background:color-mix(in srgb,var(--bg) 86%,transparent)}
+  /* pinch-zoom memory: iPhone redraws fixed full-screen layers and filtered/animated layers at the zoomed resolution,
+     which can run the browser out of memory. On phones the glows are painted into the page background instead. */
+  body::before,.hue,.grade,.svc-prev{display:none}
+  html{background:
+    radial-gradient(70% 26% at 50% 24%,oklch(0.42 0.09 148 / 0.24),transparent 72%),
+    radial-gradient(52% 26% at 100% 55%,oklch(0.38 0.07 165 / 0.21),transparent 72%),
+    radial-gradient(58% 24% at 0% 80%,oklch(0.4 0.08 135 / 0.2),transparent 72%),
+    var(--bg);background-size:100% 160vh;background-repeat:repeat-y}
+  .hc,.hero-inner,.hero-media img,.hero-copy,.band img{will-change:auto}
+  .hero-touch.open .hero-copy{transform:translate(0,-90px)}
+  .footfx .aurora,.site-foot .footfx .aurora{filter:none;animation:none;
+    background:radial-gradient(54% 70% at 28% 100%,color-mix(in oklch,var(--accent) 75%,transparent),transparent 80%),radial-gradient(48% 62% at 72% 100%,color-mix(in oklch,var(--accent) 75%,transparent),transparent 80%)}
 }
 /* ---------- faq ---------- */
 .faq .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6vw,100px);align-items:start}
@@ -716,6 +728,9 @@ ${sprite()}${logoSym}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   const touch=matchMedia('(hover:none),(pointer:coarse)').matches||navigator.maxTouchPoints>1;
+  // pinch-zoom changes innerWidth/innerHeight and fires resize on iPhone; layout maths ignores that and keeps the real screen size
+  const zoomed=()=>!!(window.visualViewport&&visualViewport.scale>1.01);
+  let VW=innerWidth,VH=innerHeight;const vport=()=>{if(!zoomed()){VW=innerWidth;VH=innerHeight;}};
   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
   const ease=t=>1-Math.pow(1-t,3);
   const lenis=window.__lenis;
@@ -767,9 +782,10 @@ ${sprite()}${logoSym}
   /* ---------- hero clip-expand (transform-only, so tablets stay smooth) ---------- */
   const hero=$('#top'),copy=$('#heroCopy'),media=$('#heroMedia'),frames=media?$$('.hc',media):[],inner=$('#heroInner'),heroImg=$('#heroInner img'),cap=$('#heroCap'),hint=$('#hint');
   let topInset=0,heroH=0,mW=1,mH=1,heroP=-1,heroOpen=null;
-  function measure(){topInset=Math.min(innerHeight*.8,copy.offsetTop+copy.offsetHeight+(innerWidth<720?20:34));heroH=hero.offsetHeight;mW=media.offsetWidth||1;mH=media.offsetHeight||1;heroP=-1;heroOpen=null;}
+  function measure(){vport();topInset=Math.min(VH*.8,copy.offsetTop+copy.offsetHeight+(VW<720?20:34));heroH=hero.offsetHeight;mW=media.offsetWidth||1;mH=media.offsetHeight||1;heroP=-1;heroOpen=null;}
   // photo window at progress e (0 = framed, 1 = full screen): four rounded frames that only slide, one per corner
-  const mv=(el,a,c)=>{el.style.transform='translate3d('+a.toFixed(1)+'px,'+c.toFixed(1)+'px,0)';};
+  // phones use 2D moves so the frames stop being separate graphics layers once the open animation ends
+  const mv=touch?(el,a,c)=>{el.style.transform='translate('+a.toFixed(1)+'px,'+c.toFixed(1)+'px)';}:(el,a,c)=>{el.style.transform='translate3d('+a.toFixed(1)+'px,'+c.toFixed(1)+'px,0)';};
   function setHero(e,vw,vh){const P=30,o=P*e*e*e,x=(vw<720?12:vw*.04)*(1-e),t=topInset*(1-e),b=(vh*.03)*(1-e);
     const L=x-o,T=t-o,dx=2*(o-x-P),dy=2*(o-P)-t-b;
     mv(frames[0],L,T);mv(frames[1],dx,dy);mv(frames[2],0,-dy);mv(frames[3],-dx,dy);mv(inner,-L,-T-dy);}
@@ -780,7 +796,7 @@ ${sprite()}${logoSym}
   const parEls=touch?[]:$$('[data-par]'),band=touch?null:$('#bandImg'),stdList=$('#stdList'),stdFill=$('#stdFill'),stdItems=$$('.std-item'),steps=$('#steps'),stepsFill=$('#stepsFill'),stepEls=$$('.step');
   let ticking=false;
   function frame(){
-    ticking=false;const vh=innerHeight,vw=innerWidth;
+    ticking=false;vport();const vh=VH,vw=VW;
     // read phase (no style writes in between, so the browser lays out once per frame)
     const hTop=hero?hero.getBoundingClientRect().top:0;
     const lr=words.length?lit.getBoundingClientRect():null;
@@ -816,7 +832,7 @@ ${sprite()}${logoSym}
       stepEls.forEach((s,i)=>s.classList.toggle('on',p>=(i/(stepEls.length-1))*.92));}
   }
   function req(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
-  addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{measure();req();});
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{if(zoomed())return;measure();req();});
   measure();frame();
   if(D.fonts&&D.fonts.ready)D.fonts.ready.then(()=>{measure();req();});
 
@@ -844,6 +860,12 @@ ${sprite()}${logoSym}
   /* ---------- reviews: auto-rotating, draggable, inertial marquee ----------
      The rotation is a Web Animation, so the GPU runs it without any script per frame.
      Script only steps in while someone drags or flicks it, then hands the loop back. */
+  // phones: a script moves the strip instead of a Web Animation. iPhone keeps an animated layer's whole length in graphics
+  // memory (the reviews strip is about 15,000px wide), and pinch-zoom multiplies that until the page crashes. A layer moved by
+  // script only keeps the part that is on screen. Same interface as an Animation, so the drag and flick code is shared.
+  const scriptAnim=apply=>{let t=0,r=1,on=false,last=0,id=0;const f=now=>{if(!on)return;if(last)t+=(now-last)*r;last=now;apply(t);id=requestAnimationFrame(f);};
+    return{get currentTime(){return t;},set currentTime(v){t=v;apply(t);},play(){if(on)return;on=true;last=0;id=requestAnimationFrame(f);},
+      pause(){on=false;cancelAnimationFrame(id);},cancel(){on=false;cancelAnimationFrame(id);},updatePlaybackRate(v){r=v;}};};
   $$('.rv-row').forEach(row=>{
     const track=$('.rv-track',row),dir=+row.dataset.dir,speed=+row.dataset.speed; // px per second
     let W=1,D=1,anim=null,drag=false,glide=0,visible=false,hover=false,lastX=0,lastT=0,v=0,moved=0;
@@ -854,9 +876,10 @@ ${sprite()}${logoSym}
     const go=()=>{if(!anim||drag||glide)return;if(visible){setRate();anim.play();}else anim.pause();};
     function build(){const x=anim?pos():0;if(anim)anim.cancel();W=track.scrollWidth/2;D=W/speed*1000;
       const a='translate3d(0,0,0)',b='translate3d('+(-W)+'px,0,0)';
-      anim=track.animate(dir<0?[{transform:a},{transform:b}]:[{transform:b},{transform:a}],{duration:D,iterations:Infinity,easing:'linear'});
+      anim=touch?scriptAnim(t=>{const f=(t%D)/D;track.style.transform='translate3d('+(dir<0?-f*W:-(1-f)*W).toFixed(2)+'px,0,0)';})
+        :track.animate(dir<0?[{transform:a},{transform:b}]:[{transform:b},{transform:a}],{duration:D,iterations:Infinity,easing:'linear'});
       anim.pause();seek(x);go();}
-    build();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(build,200);});
+    build();let rz=0;addEventListener('resize',()=>{if(zoomed())return;clearTimeout(rz);rz=setTimeout(build,200);});
     new IntersectionObserver(es=>{visible=es[0].isIntersecting;go();}).observe(row);
     row.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=true;cancelAnimationFrame(glide);glide=0;moved=0;v=0;lastX=e.clientX;lastT=performance.now();anim.pause();row.classList.add('drag');row.setPointerCapture(e.pointerId);});
     row.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),dx=e.clientX-lastX,dt=Math.max(1,now-lastT);

@@ -995,5 +995,7 @@ ${sprite()}${logoSym}
     d.style.animationDuration=(7+Math.random()*9).toFixed(1)+'s';d.style.animationDelay=(-Math.random()*12).toFixed(1)+'s';fx.appendChild(d);}
 })();
 </script>
+<!-- GoHighLevel external tracking: copies each quote-form submission into Reilly's GoHighLevel account (the form still emails him via Web3Forms) -->
+<script src="https://link.valleydigital.co/js/external-tracking.js" data-tracking-id="tk_79fa31bb525141f89fde0cf9bf424e59"></script>
 </body></html>`;
 };

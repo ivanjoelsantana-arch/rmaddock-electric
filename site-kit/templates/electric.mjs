@@ -153,6 +153,29 @@ nav .logo{height:34px;width:auto}
 .nl a{position:relative;padding:6px 0}.nl a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);transition:right .4s var(--ease)}
 .nl a:hover{color:var(--ink)}.nl a:hover::after{right:0}
 nav .btn{height:46px;padding:0 20px;font-size:14px}
+.nr{display:flex;align-items:center;gap:10px}
+/* section menu: phones + tablets (the inline links are hidden at 1080px and below) */
+.mtog{display:none;position:relative;width:46px;height:46px;border-radius:999px;border:1px solid var(--hair2);background:color-mix(in srgb,var(--bg) 40%,transparent);color:var(--ink);cursor:pointer;flex:none;transition:border-color .35s,color .35s}
+.mtog i{position:absolute;left:14px;right:14px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .5s var(--ease),opacity .3s}
+.mtog i:nth-child(1){top:18px}.mtog i:nth-child(2){top:26px;left:20px}
+.mopen .mtog{border-color:var(--accent);color:var(--accent)}
+.mopen .mtog i:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.mopen .mtog i:nth-child(2){left:14px;transform:translateY(-4px) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:59;display:flex;flex-direction:column;padding:calc(var(--navh) + 18px) var(--gut) calc(22px + env(safe-area-inset-bottom));background:var(--bg);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transition:opacity .45s var(--ease),visibility 0s .45s}
+.mopen .mmenu{visibility:visible;opacity:1;transition:opacity .45s var(--ease)}
+.mmenu::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 50% at 85% 0%,color-mix(in oklch,var(--accent) 14%,transparent),transparent 70%),radial-gradient(70% 40% at 0% 100%,color-mix(in oklch,var(--accent) 10%,transparent),transparent 70%)}
+.mmenu .k{position:relative;margin-bottom:10px}
+.mm-list{position:relative;list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.mm-list a{display:flex;align-items:baseline;gap:16px;padding:clamp(11px,1.9vh,18px) 0;border-bottom:1px solid var(--hair);font-family:var(--disp);font-stretch:108%;font-weight:600;font-size:clamp(25px,6.4vw,40px);line-height:1.05;letter-spacing:-.02em;color:var(--ink);opacity:0;transform:translate(0,14px);transition:opacity .5s var(--ease),transform .7s var(--ease),color .3s}
+.mm-list a span{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--accent);min-width:22px;transform:translateY(-.5em)}
+.mm-list a:active,.mm-list a:hover{color:var(--accent)}
+.mopen .mm-list a{opacity:1;transform:none}
+.mm-foot{position:relative;margin-top:auto;padding-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px;opacity:0;transition:opacity .6s var(--ease)}
+.mopen .mm-foot{opacity:1;transition-delay:.35s}
+.mm-foot .btn{height:54px;justify-content:center;padding:0 14px;font-size:15px}
+.mm-foot .gchip{grid-column:1/-1;justify-self:center;margin-top:6px}
+.mopen nav,.mopen nav.solid{background:var(--bg);border-color:var(--hair)}
+.mopen .mbar{transform:translateY(140%)!important}
 
 /* ---------- hero ---------- */
 .hero{height:205vh}
@@ -481,7 +504,7 @@ form.quote .btn:disabled{opacity:.7;cursor:progress}
 .mbar{display:none}
 
 /* ---------- responsive ---------- */
-@media (max-width:1080px){.nl{display:none}.svc{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr)}.svc .tag{display:none}}
+@media (max-width:1080px){.nl{display:none}.mtog{display:block}.svc{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr)}.svc .tag{display:none}}
 @media (max-width:980px){
   .hero-row{grid-template-columns:1fr}.hero-cta{align-items:flex-start}.hero-btns{justify-content:flex-start}
   .signs{grid-template-columns:1fr}.reilly .grid,.std .grid,.faq .grid,.offer{grid-template-columns:1fr}
@@ -542,8 +565,13 @@ ${sprite()}${logoSym}
 <nav id="nav" aria-label="Main">
   <a href="#top" aria-label="${esc(B.name)} home">${logo()}</a>
   <div class="nl"><a href="#services">Services</a><a href="#standard">Why RME</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#quote">Free quote</a></div>
-  ${callBtn('', B.phone)}
+  <div class="nr">${callBtn('', B.phone)}<button class="mtog" id="mtog" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div>
 </nav>
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Jump to a section">
+  <span class="k">Jump to</span>
+  <ul class="mm-list">${[['#services','Services'],['#work','Recent work'],['#reilly','Meet Reilly'],['#standard','The RME Standard'],['#reviews','Reviews'],['#faq','FAQ'],['#quote','Free quote'],['#visit','Find us']].map(([h,t],i)=>`<li><a href="${h}" style="transition-delay:${(0.06+i*0.04).toFixed(2)}s"><span>0${i+1}</span>${t}</a></li>`).join('')}</ul>
+  <div class="mm-foot">${callBtn('', 'Call Reilly')}<a class="btn btn-ghost" href="#quote"><span>Free quote</span></a><a class="gchip" href="${B.googleUrl}" target="_blank" rel="noopener">${G}${stars()}<span><b>${B.rating}</b> from ${B.reviews} Google reviews</span></a></div>
+</div>
 
 <header class="hero" id="top">
   <div class="hero-pin">
@@ -768,6 +796,23 @@ ${sprite()}${logoSym}
   const nav=$('#nav'),mbar=$('#mbar');
   function onNav(){const y=scrollY;nav.classList.toggle('solid',y>40);if(mbar)mbar.classList.toggle('on',y>innerHeight*.7&&y<D.documentElement.scrollHeight-innerHeight*1.4);}
   addEventListener('scroll',onNav,{passive:true});onNav();
+
+  /* ---------- section menu (phones + tablets) ---------- */
+  const mtog=$('#mtog'),mmenu=$('#mmenu');
+  if(mtog&&mmenu){
+    let mOpen=false;
+    const setMenu=on=>{if(on===mOpen)return;mOpen=on;D.body.classList.toggle('mopen',on);mtog.setAttribute('aria-expanded',on);mtog.setAttribute('aria-label',on?'Close menu':'Open menu');
+      if(lenis)on?lenis.stop():lenis.start();
+      if(on){const f=$('a',mmenu);if(f)setTimeout(()=>f.focus({preventScroll:true}),60);}else if(D.activeElement&&mmenu.contains(D.activeElement))mtog.focus({preventScroll:true});};
+    mtog.addEventListener('click',()=>setMenu(!mOpen));
+    // runs before the smooth-scroll anchor handler below, so Lenis is running again when it scrolls
+    $$('a',mmenu).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&mOpen)setMenu(false);});
+    // keep the page behind still while the menu is open (no overflow toggling: iOS can break pinned sections after that)
+    mmenu.addEventListener('touchmove',e=>{if(mmenu.scrollHeight<=mmenu.clientHeight+1)e.preventDefault();},{passive:false});
+    mmenu.addEventListener('wheel',e=>{if(mmenu.scrollHeight<=mmenu.clientHeight+1)e.preventDefault();},{passive:false});
+    matchMedia('(min-width:1081px)').addEventListener('change',m=>{if(m.matches)setMenu(false);});
+  }
 
   /* ---------- anchors through Lenis ---------- */
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id==='#top'?0:$(id);if(t===null)return;e.preventDefault();

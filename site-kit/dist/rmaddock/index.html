@@ -668,7 +668,8 @@ form.quote .btn:disabled{opacity:.7;cursor:progress}
     <form class="quote" id="quoteForm" novalidate>
       <div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
       <div class="fld"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
-      <div class="fld full"><label for="f-town">Town</label><input id="f-town" name="town" autocomplete="address-level2" placeholder="Morden, Winkler, ..."></div>
+      <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false"></div>
+      <div class="fld"><label for="f-town">Town</label><input id="f-town" name="town" autocomplete="address-level2" placeholder="Morden, Winkler, ..."></div>
       <div class="fld full"><label for="f-msg">What’s going on?</label><textarea id="f-msg" name="msg" placeholder="e.g. Breaker trips when the dryer runs, or quote for an EV charger"></textarea></div>
       <fieldset class="fld full"><legend>How soon?</legend><div class="urg">
         <input type="radio" name="when" id="u1" value="Emergency"><label for="u1">Emergency</label>
@@ -934,6 +935,8 @@ form.quote .btn:disabled{opacity:.7;cursor:progress}
     const name=(f.get('name')||'').trim(),phone=(f.get('phone')||'').trim();
     ok.classList.remove('err');
     if(!name||!phone){ok.textContent='Please add your name and a phone number so Reilly can reach you.';ok.classList.add('on');(name?$('#f-phone'):$('#f-name')).focus();return;}
+    const mailEl=$('#f-email'),email=(f.get('email')||'').trim();
+    if(email&&!mailEl.checkValidity()){ok.textContent='That email address doesn’t look right. Please check it, or leave it blank.';ok.classList.add('on');mailEl.focus();return;}
     if(f.get('botcheck'))return;
     const btn=$('button[type=submit]',form),lbl=$('span',btn),town=(f.get('town')||'').trim(),when=f.get('when')||'',msg=(f.get('msg')||'').trim();
     btn.disabled=true;lbl.textContent='Sending…';ok.classList.remove('on');
@@ -943,7 +946,7 @@ form.quote .btn:disabled{opacity:.7;cursor:progress}
     try{
       const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({access_key:'784d9a57-32de-45ea-93cd-6bd48c49ad89',subject:'New quote request: '+name+(town?' ('+town+')':'')+' · '+when,from_name:'RMaddock Electric website',
-          'Name':name,'Phone':phone,'Town':town||'Not given','How soon':when,'What is going on':msg||'Not given','Sent from':location.href})});
+          'Name':name,'Phone':phone,...(email?{email}:{}),'Town':town||'Not given','How soon':when,'What is going on':msg||'Not given','Sent from':location.href})});
       const d=await r.json().catch(()=>({}));
       if(!r.ok||d.success!==true)throw new Error(d.message||('HTTP '+r.status));
       form.reset();

@@ -5,7 +5,8 @@
   "buildCommand": "echo 'prebuilt static site in site-kit/dist/rmaddock'",
   "outputDirectory": "site-kit/dist/rmaddock",
   "redirects": [
-    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.rmaddockelectric.ca" }], "destination": "https://rmaddockelectric.ca/$1", "permanent": true }
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.rmaddockelectric.ca" }], "destination": "https://rmaddockelectric.ca/$1", "permanent": true },
+    { "source": "/card", "destination": "https://link.valleydigital.co/qr/xPpl6O3pAJLb", "permanent": false }
   ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }

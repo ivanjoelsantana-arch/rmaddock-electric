@@ -40,7 +40,7 @@ export const page = (c) => {
   const gProof = (list) => `<div class="gproof">${list.map(gCard).join('')}</div>`;
   const ld = {
     '@context': 'https://schema.org', '@type': 'Electrician', name: B.name, url: B.url, telephone: B.tel, email: B.email,
-    image: 'assets/og.jpg', founder: B.owner,
+    image: 'https://rmaddockelectric.ca/assets/og-card.jpg', founder: B.owner,
     address: { '@type': 'PostalAddress', streetAddress: B.street, addressLocality: B.city, addressRegion: B.region, postalCode: B.postal, addressCountry: 'CA' },
     areaServed: ['Morden', 'Winkler', 'Southern Manitoba'],
     openingHours: 'Mo-Fr 08:00-17:00', sameAs: [B.instagram, B.facebook],
@@ -51,7 +51,9 @@ export const page = (c) => {
 <title>${esc(c.title)}</title>
 <meta name="description" content="${esc(c.description)}">
 <meta name="theme-color" content="#1b1f1b">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:image" content="assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:site_name" content="${esc(B.name)}"><meta property="og:url" content="https://rmaddockelectric.ca/">
+<meta property="og:image" content="https://rmaddockelectric.ca/assets/og-card.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="RMaddock Electric. The electrician who actually shows up. Rated 5.0 on Google.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=${c.font}&display=swap" rel="stylesheet">
